@@ -1,0 +1,7 @@
+# Local validation artifacts
+/tmp/
+/.playwright-cli/
+
+# Local agent workflow state and unmodified Grid source import
+/.workspace/runtime/
+/scipts/
