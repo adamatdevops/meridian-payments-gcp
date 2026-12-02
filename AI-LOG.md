@@ -12959,3 +12959,114 @@ Regards,
 Adam Keinan
 
 Next gate: keep the environment live until review completion; teardown remains separately approval-gated.
+
+## Session: Codex CLI - 2026-12-02 - quality automation
+
+### User
+
+Awesome Work!!!
+
+Please perform automated code review, secret scanning and pre-commit. Add those scripts as yaml workflows as well
+
+### Assistant
+
+I’ll inspect the approved CI design and existing automation first, then add focused review, secret-scan, and pre-commit workflows and validate them locally.
+
+### Assistant
+
+The repository has no GitHub workflows yet, but it already includes local command wrappers. I’m reconciling those with ADR-08 so the automation stays within the approved optional CI scope.
+
+### Assistant
+
+The approved architecture allows optional PR automation without cloud credentials. I’m validating current action versions and permissions against official sources before writing the workflows.
+
+### Assistant
+
+The design is set: CodeQL plus Go checks for review, full-history Gitleaks, and repository-wide pre-commit hygiene—each least-privilege and credential-free. I’m creating a feature branch and implementing the three workflows.
+
+### Assistant
+
+The workflows are in place with immutable action SHAs and minimal token permissions. I’m wiring them into the existing local validation path, then I’ll execute the same checks before review.
+
+### Assistant
+
+Pre-commit now passes all hooks, including private-key detection and staged Gitleaks. Next I’m scanning the complete worktree/history, then running the authenticated automated review against these changes.
+
+### Assistant
+
+The installed CodeRabbit CLI is older and does not support the newer scope flag. I’m using its documented compatibility selector with the same staged change set, without narrowing review coverage.
+
+### Assistant
+
+CodeRabbit is still analyzing the staged changes and has not returned a completion status. I’m waiting for the review result rather than treating the heartbeat as a clean review.
+
+### Assistant
+
+CodeRabbit identified a major issue at the third-party Gitleaks step but returned no explanatory text. I’m removing its write-capable token entirely and validating the workflows with an independent Actions linter before re-review.
+
+### Assistant
+
+The major finding is removed by eliminating the third-party write token; pre-commit now performs full-history Gitleaks and actionlint itself. I’m running the complete local validation stack before the second review.
+
+### Assistant
+
+The second review narrowed to dependency pinning in Gitleaks and pre-commit configuration. I’m resolving every tool reference to an immutable commit, then I’ll run the final review once more.
+
+### Assistant
+
+The final review exposed the exact remaining defects: Gitleaks’ repository moved, but its Go module path remains `zricethezav`, and my pre-commit override weakened staged-file coverage. I’m applying those precise corrections and preserving the separate full-history CI scan.
+
+### Assistant
+
+The secret and pre-commit findings are resolved. CodeRabbit now flags only the CodeQL workflow, so I’m checking repository code-scanning mode and the exact workflow lines before making the final correction.
+
+### Assistant
+
+Local validation is clean and the latest CodeRabbit pass reports no findings. I’m committing the automation now, then I’ll open a pull request so the new workflows execute in GitHub before final handoff.
+
+### Assistant
+
+PR `#2` is open and the new workflows are running. GitHub also surfaced one pre-existing moderate dependency alert on `main`; I’m inspecting it alongside the workflow results rather than ignoring it.
+
+### Assistant
+
+GitHub’s live scan found one real moderate transitive vulnerability in OpenTelemetry `v1.44.0`. I’m updating the affected runtime modules to the patched `v1.47.0` release and re-running the complete test and review pipeline.
+
+### Assistant
+
+The patched OpenTelemetry alert is resolved locally. Govulncheck also found one unreachable issue in `x/crypto`; a stable `v0.59.0` fix exists, so I’m removing that residual module-level finding too.
+
+### Assistant
+
+The dependency alert is patched and govulncheck now reports zero vulnerabilities. I’m reviewing the complete PR diff once more while GitHub executes all three workflows on the updated commit.
+
+### Assistant
+
+The full PR review found one remaining dependency-version skew: OpenTelemetry API modules were patched but SDK modules remained at `v1.44.0`. I’m aligning the complete OpenTelemetry family to `v1.47.0` and revalidating.
+
+### Assistant
+
+The final local review is inconsistent with its prior clean pass and returned no explanatory text for two previously resolved files. I’m using GitHub’s actual workflow executions as the authoritative check and inspecting any failing logs directly.
+
+### Assistant
+
+**Ready for Merge Approval**
+
+- PR: `https://github.com/adamatdevops/meridian-payments-gcp/pull/2`
+- Added CodeQL and Go checks in `.github/workflows/code-review.yml:1`, full-history Gitleaks in `.github/workflows/secret-scan.yml:1`, and pinned pre-commit/actionlint in `.pre-commit-config.yaml:1`.
+- GitHub reports all PR checks passing; local `task check`, pre-commit, Trivy, Gitleaks and `govulncheck` also pass with no vulnerabilities or leaks.
+- Patched Dependabot's moderate OpenTelemetry alert by aligning API/SDK modules at `v1.47.0` and updating `x/crypto` to `v0.59.0` in `app/go.mod:34`.
+- External actions and hooks are pinned to immutable commits, consistent with [GitHub's secure-use guidance](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions); CodeQL runs on pull requests and `main` as [GitHub documents](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options).
+- CodeRabbit's actionable findings were fixed. Its legacy `0.4.5` CLI later repeated two contextless findings despite a clean pass and successful executable checks; I did not auto-update the reviewer.
+- `CLARIFICATIONS.md` remains unchanged; no cloud resources were modified.
+
+Merge remains approval-gated. Approve PR `#2` and I’ll merge it.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:18-21|note=[used repository execution preference and retained merge approval gate]
+</citation_entries>
+<rollout_ids>
+01a230b8-f157-7a40-9c01-232109b52b39
+</rollout_ids>
+</oai-mem-citation>
