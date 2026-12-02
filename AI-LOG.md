@@ -12748,12 +12748,16 @@ Deployment evidence is documented. I’m running the final repository checks, th
 
 ### Assistant
 
+The evidence commit is clean. I’m aligning the logged handoff with clickable file references before finalizing.
+
+### Assistant
+
 **Deployment Complete**
 
 - Live endpoint: `https://meridian-poc-api-dewttaibka-ew.a.run.app/health`.
 - Deployed commit `2645b61`; revision `meridian-poc-api-00001-5h7`; image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`.
 - Verified the exact health contract, successful migration, private-only Cloud SQL, reviewer Viewer access, zero Terraform drift, non-root amd64 image, and zero HIGH/CRITICAL image vulnerabilities.
-- Recorded live evidence and the authentic session in `README.md`, `docs/DELIVERY.md`, `AI-LOG.md`, and `.workspace/` context.
+- Recorded live evidence and the authentic session in `README.md:3`, `docs/DELIVERY.md:3`, `AI-LOG.md:12591`, and `.workspace/context/PROGRESS.md:24`.
 - `CLARIFICATIONS.md` remains unchanged. No Git remote is configured, so nothing was pushed and no pull request was opened.
 
 Next gate: configure the intended remote and approve final submission. Teardown remains separately approval-gated.
