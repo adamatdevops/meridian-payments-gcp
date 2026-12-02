@@ -32,4 +32,4 @@ tasks:
     requires:
       vars: [MERIDIAN_IMAGE]
     cmds:
-      - docker build --tag "{{.MERIDIAN_IMAGE}}" .
+      - docker build --platform linux/amd64 --tag "{{.MERIDIAN_IMAGE}}" .
