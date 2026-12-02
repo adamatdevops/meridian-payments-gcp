@@ -12047,3 +12047,459 @@ The tooling commit is complete. I’m correcting transcript chronology from the 
 - Recorded the validation retry in a separate log-only follow-up commit to preserve authentic chronology.
 - All staged checks passed, and `CLARIFICATIONS.md` remains unchanged.
 - No push or pull request was possible because no Git remote is configured. No architecture or cloud work was performed.
+
+## Session continuation: Cursor workspace settings - 2026-12-02
+
+### User
+
+# AGENTS.md instructions for /Users/adamkeinan/git/repos/meridian-payments-gcp
+
+<INSTRUCTIONS>
+These AGENTS.md instructions replace all previously provided AGENTS.md instructions.
+
+# Engineering agent instructions
+
+This repository is a technical recruitment assessment for a Senior Google Cloud Architect role. Meridian Payments is a fictional customer scenario used to test architectural judgment; this is not a real customer delivery or a production payment platform. Build the smallest defensible, production-shaped demonstration that satisfies the assessment. Do not introduce enterprise-scale scope without an explicit requirement and candidate approval.
+
+Read `.workspace/context/HANDOVER.md` before changing files. The original assignment in `.workspace/references/assignment.pdf` is authoritative. Follow the engineering charter, approved tooling decisions and candidate-approved architectural decisions. The candidate owns architectural authority and approval gates; the agent executes engineering work directly in the repository. Inspect existing files and Git history first and preserve user work. Never rewrite history to simulate compliance. Keep all assignment-related AI transcripts complete and authentic in `AI-LOG.md`, with only credential or key redactions. Track actual time against the five-hour hard stop. Do not infer approval from silence.
+
+## Approval Gates
+
+Explicit candidate approval is required before:
+
+- the customer clarification email and advancement from discovery to solution design;
+- material architecture, scope, security or cost decisions;
+- advancement from design to implementation, deployment or final submission;
+- merging a pull request;
+- destructive operations or history rewrites; and
+- provisioning, modifying or destroying cloud resources.
+
+## Git Operations
+
+The agent is authorized to perform routine Git and GitHub operations on behalf of the project owner.
+
+- Use the existing configured Git identity and GitHub authentication.
+- Create branches, stage changes, commit, push and create or update pull requests autonomously.
+- Use concise, descriptive commit messages following Conventional Commits.
+- Keep commits atomic and logically scoped.
+- Run applicable validation before committing.
+- Verify staged changes for credentials and sensitive information.
+- Push only to the intended project repository.
+- Preserve authentic Git history and required AI usage disclosure.
+- Do not modify Git identity or authentication configuration without authorization.
+- Do not force push, rewrite history, merge pull requests or change repository visibility without explicit approval.
+- Do not commit CLARIFICATIONS.md until the project owner approves its contents. Commit it independently before implementation code and preserve it unchanged thereafter.
+
+</INSTRUCTIONS>
+
+### User
+
+<environment_context>
+  <current_date>2026-12-02</current_date>
+  <timezone>Asia/Jerusalem</timezone>
+  <filesystem><workspace_roots><root>/Users/adamkeinan/git/repos/meridian-payments-gcp</root></workspace_roots><permission_profile type="managed"><file_system type="restricted"><entry access="read"><special>:root</special></entry><entry access="write"><path>/Users/adamkeinan/git/repos/meridian-payments-gcp</path></entry><entry access="write"><special>:slash_tmp</special></entry><entry access="write"><special>:tmpdir</special></entry><entry access="read"><path>/Users/adamkeinan/git/repos/meridian-payments-gcp/.git</path></entry><entry access="read"><path>/Users/adamkeinan/git/repos/meridian-payments-gcp/.agents</path></entry><entry access="read"><path>/Users/adamkeinan/git/repos/meridian-payments-gcp/.codex</path></entry></file_system></permission_profile></filesystem>
+</environment_context>
+
+### User
+
+Whats the difference between Cursor IDE user and workspace settings?
+
+### Assistant
+
+I’ll verify Cursor’s current settings behavior against its official docs.
+
+### Assistant
+
+Cursor follows VS Code’s settings model:
+
+| Scope | Applies to | Stored/shared |
+|---|---|---|
+| **User settings** | Every project you open | Local to your Cursor profile; optionally synced |
+| **Workspace settings** | Only the current project/workspace | Usually `.vscode/settings.json`; can be committed and shared |
+
+Workspace settings generally override user settings.
+
+Use **User** for personal preferences like theme, font size, autosave, and key behavior. Use **Workspace** for project requirements like formatter, linting, file exclusions, language versions, and test configuration.
+
+Some machine-wide or security settings cannot be overridden at workspace level. [VS Code settings documentation](https://code.visualstudio.com/docs/configure/settings)
+
+### User
+
+Can you help me set and define workspace settings for this project?
+Visual style needs to stay the same
+
+### Assistant
+
+I’ll derive project-only settings from the existing lint and formatting files, without changing themes, fonts, icons, layout, or other visual preferences.
+
+### Assistant
+
+The current workspace only sets autosave. I’ll preserve that, add non-visual project behavior for Terraform/YAML/Markdown, and make only `settings.json` shareable while keeping Cursor’s local diff state ignored.
+
+### Assistant
+
+The workspace file now controls only project behavior; no visual or appearance keys were added. I’m validating the JSON and confirming Cursor’s local diff metadata stays ignored.
+
+### Assistant
+
+The repository deliberately keeps `.vscode` local through Git’s private exclude file, so I’m preserving that policy and removing the unnecessary shareability change. The workspace behavior will remain project-specific on this machine.
+
+### Assistant
+
+Workspace validation is complete. I’m recording this exchange and the few minutes spent, then I’ll hand back the exact behavior now configured.
+
+## Session continuation: Phase 02 authorization - 2026-12-02
+
+### User
+
+Okay lets make a quick recap of yesterdays work so we know where we can pick up from and proceed
+
+### Assistant
+
+I’ll reconstruct yesterday from Git history, the time log, handover, and current worktree so the pickup point is precise.
+
+### Assistant
+
+**Yesterday’s Progress**
+- Completed Phase 01 discovery and reconciled requirements, objections, gaps, and acceptance criteria in `docs/requirements/`.
+- Customer clarification email was approved and committed independently as immutable `CLARIFICATIONS.md` in commit `d6f56e1`.
+- Recorded candidate decisions awaiting formal capture in the currently empty `ASSUMPTIONS.md`.
+- Adapted the project workflow scripts for Codex CLI and committed them.
+- Logged 39 minutes of known work; earlier elapsed time remains unknown (`.workspace/TIMELOG.md:1`).
+
+**Current State**
+- Branch: `phase-01/discovery-requirements`; no Git remote configured.
+- No solution design, infrastructure implementation, or cloud provisioning has occurred.
+- Worktree contains substantial untracked scaffolding plus modified `.gitignore` and `AI-LOG.md`; it needs careful classification before committing.
+- `.workspace/context/PROGRESS.md:1` is current; parts of `HANDOVER.md` still describe the already-completed clarification gate.
+
+**Pickup Point**
+1. Explicitly authorize entry into Phase 02.
+2. Record approved decisions in `ASSUMPTIONS.md:1`.
+3. Present material architecture choices—compute, EU region, private networking, migrations, secrets, Terraform state, and optional CI—for approval.
+4. Begin implementation only after that architecture approval.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:310-316|note=[confirmed Phase 01 context and approval gates]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>
+
+### User
+
+Awesome Feedback!!!
+
+1. Phase 2 authrized
+2. Correct and approved
+3. Correct and approved
+4. Correct and approved
+
+### Assistant
+
+Phase 02 is authorized. I’ll record the approved assumptions, reconcile the current worktree, then prepare the material architecture decisions for your explicit approval—without starting implementation.
+
+### Assistant
+
+The approval advances the phase, but it does not yet select specific architectural options. I’m checking the existing decision records and assignment constraints before drafting that approval package.
+
+### Assistant
+
+The governing choices are now clear enough to draft: a minimal Cloud Run and private Cloud SQL slice, with controlled in-GCP migrations and short-lived CI identity. I’m validating those choices against current Google and Terraform documentation before writing the decision record.
+
+### Assistant
+
+The workspace allows file edits but currently blocks writes inside `.git`. I’ll use the authorized Git escalation to create the Phase 02 branch, then continue with documentation only.
+
+### Assistant
+
+Phase 02 is isolated on its own branch. Next I’m writing the approved assumptions and a clearly marked **proposed** architecture record, so no material choice is treated as approved prematurely.
+
+### Assistant
+
+The assumptions and proposal are drafted. I’m now checking traceability, Markdown quality, the immutable clarification blob, and whether any statement accidentally crosses into implementation authorization.
+
+### Assistant
+
+I found one stale delivery-status file and several gap rows that still read as unresolved. I’m aligning those records with the Phase 02 baseline before validation.
+
+### Assistant
+
+The proposal passes Markdown and integrity checks, and `CLARIFICATIONS.md` still matches its standalone commit exactly. I’m recording this session and elapsed time, then I’ll hand you the architecture approval checklist.
+
+### Assistant
+
+**Phase 02 Prepared**
+- Created branch `phase-02/architecture-decisions`.
+- Recorded clarification resolutions and assumptions in `ASSUMPTIONS.md:1`.
+- Drafted eight approval-gated decisions in `docs/decisions/ARCHITECTURE.md:1`: `europe-west1`, Cloud Run, custom VPC, private Cloud SQL, Cloud Run migration job, Secret Manager write-only inputs, Terraform/Terragrunt state bootstrap, and optional WIF CI.
+- Cloud Run supports connectorless Direct VPC egress; Terraform’s Google provider supports write-only secret and SQL password arguments. [Cloud Run](https://cloud.google.com/run/docs/configuring/vpc-direct-vpc), [Terraform provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/using_write_only_arguments)
+- Updated requirement statuses, delivery/context records, `AI-LOG.md`, and `.workspace/TIMELOG.md:14`.
+- Validation passed with zero Markdown errors; immutable `CLARIFICATIONS.md` still matches commit `d6f56e1`.
+- No implementation, cloud provisioning, staging, or commits occurred.
+
+Your prior approval authorized preparing these choices—not selecting options that had not yet been presented. To cross the architecture gate, please reply:
+
+`Approve ADR-01 through ADR-08; candidate name is Adam Keinan.`
+
+Or identify any ADRs you want changed.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:1-4|note=[used Phase 01 scope and approval gate context]
+MEMORY.md:19-19|note=[preserved the requirement not to advance implementation prematurely]
+</citation_entries>
+<rollout_ids>
+01a230b8-f157-7a40-9c01-232109b52b39
+</rollout_ids>
+</oai-mem-citation>
+
+### User
+
+Awesome Work!!!
+
+ADR-01 approved
+
+### Assistant
+
+ADR-01 is approved. I’ll record the regional decision while keeping ADR-02 through ADR-08 explicitly pending and implementation blocked.
+
+### Assistant
+
+- Recorded ADR-01 as approved: `europe-west1` (Belgium) in `docs/decisions/ARCHITECTURE.md:3`.
+- Updated `ASSUMPTIONS.md:3`, project progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-02 through ADR-08 remain pending; implementation is still blocked.
+
+Next approval: **ADR-02 — use Cloud Run for the public API.**
+
+### User
+
+Awesome Work!!!
+
+Befor approving ADR-02 i have a question: According to the assignment we got from the company, The region was EU?
+
+### Assistant
+
+No—the assignment does **not explicitly require an EU region**.
+
+It provides these signals:
+
+- Meridian is headquartered in Vilnius, with customers in Lithuania and Germany.
+- The example health response uses `europe-west1`.
+- Possible US service is described as future scope.
+- The deployed `region` must reflect the actual region used.
+
+Therefore, EU deployment is a **defensible assumption**, not a mandatory requirement. That is why Q1 in `CLARIFICATIONS.md:7` asked the customer to confirm the required EU location.
+
+ADR-01 selected `europe-west1` to align with those signals and control cost. Since implementation has not started, we can revise ADR-01 if you prefer a different region.
+
+### User
+
+I just checked and there's no specific region mentioned. But in order for us to do this POC/Demo assignment perfectly please read "assignment/GCP Delivery Architect - Interview Exercise.pdf". Compare it with our action plan and task to see that we're on track
+
+### Assistant
+
+I’ll re-audit the exact company PDF against our requirements, assumptions, ADRs, and phase gates, then flag any drift before ADR-02 approval.
+
+### Assistant
+
+I found both the company-named PDF and the workspace copy. I’m verifying they are identical, then I’ll audit the six rendered pages—not just extracted text—against every current requirement and ADR.
+
+### Assistant
+
+The visual audit confirms the PDF has no EU deployment mandate; `europe-west1` appears only in the sample response. I’m now tracing every mandatory and bonus item to our current documents and identifying any missing delivery checkpoints.
+
+### Assistant
+
+We’re directionally on track, but the audit found two documentation risks: the EU choice could be mistaken for a company mandate, and the delivery plan lacked a complete gated checklist. I’m correcting both and protecting the company PDF from accidental publication.
+
+### Assistant
+
+The corrected plan now covers every mandatory build, evidence, submission, and teardown item. I’m recording the audit outcome and time, then I’ll give you a clear on-track assessment with the real remaining risks.
+
+### Assistant
+
+**Audit Result**
+We are on track. I visually reviewed all six pages and extracted the text from the authoritative company PDF. It is byte-identical to the workspace reference.
+
+The assignment does **not** mandate a region; `europe-west1` is only an example health-response value. :codex-file-citation{path="/Users/adamkeinan/git/repos/meridian-payments-gcp/assignment/GCP Delivery Architect - Interview Exercise.pdf" purpose="source"}
+
+**Corrections Made**
+- Clarified EU deployment as our conservative assumption in `ASSUMPTIONS.md:9`.
+- Clarified ADR-01 as an approved project choice—not a company requirement—in `docs/decisions/ARCHITECTURE.md:9`.
+- Added the region interpretation to `docs/requirements/REQUIREMENTS.md:62`.
+- Expanded `docs/DELIVERY.md:7` into a complete phase, mandatory-task, evidence, submission, and teardown checklist.
+- Ignored `/assignment/` to prevent accidental publication of company material.
+- Validation passes with zero Markdown errors; `CLARIFICATIONS.md` remains unchanged.
+
+**Remaining Risks**
+- ADR-02 through ADR-08 and the exact submitted candidate name remain pending.
+- Application, Terraform, workflow, Taskfile, and README files are still empty—correctly blocked by the architecture gate.
+- No Git remote exists yet.
+- Known tracked time is 55 minutes, but earlier work remains unknown and must be disclosed.
+- Deployment, Viewer access, live URL, submission, and teardown remain future approval-gated work.
+
+Next gate remains **ADR-02: Cloud Run for the public API**.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:1-4|note=[used established assignment scope and phase boundaries]
+MEMORY.md:25-25|note=[cross-checked the expected Phase 01 artifact set]
+</citation_entries>
+<rollout_ids>
+01a230b8-f157-7a40-9c01-232109b52b39
+</rollout_ids>
+</oai-mem-citation>
+
+### User
+
+Awesome Work!!!
+
+ADR-02 approved
+
+### Assistant
+
+ADR-02 is approved. I’ll record Cloud Run as the selected compute service while keeping ADR-03 through ADR-08 and implementation pending.
+
+### Assistant
+
+- ADR-02 recorded as approved in `docs/decisions/ARCHITECTURE.md:10`.
+- Updated assumptions, delivery status, project progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-03 through ADR-08 remain pending; implementation is blocked.
+
+Next: **ADR-03 — custom VPC, Direct VPC egress, private services access, and no Cloud SQL public IPv4.**
+
+### User
+
+Awesome Work!!!
+
+ADR-03 approved
+
+### Assistant
+
+ADR-03 is approved. I’ll record the private networking pattern while keeping ADR-04 through ADR-08 and implementation pending.
+
+### Assistant
+
+- ADR-03 recorded as approved in `docs/decisions/ARCHITECTURE.md:11`.
+- Updated assumptions, delivery status, progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-04 through ADR-08 remain pending; implementation is blocked.
+
+Next: **ADR-04 — small single-zone Cloud SQL PostgreSQL with backups and deletion protection, but no HA replica.**
+
+### User
+
+Awesome Work!!!
+
+ADR-04 approved
+
+### Assistant
+
+ADR-04 is approved. I’ll record the cost-conscious Cloud SQL posture while keeping ADR-05 through ADR-08 and implementation pending.
+
+### Assistant
+
+- ADR-04 recorded as approved in `docs/decisions/ARCHITECTURE.md:12`.
+- Updated assumptions, delivery status, progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-05 through ADR-08 remain pending; implementation is blocked.
+
+Next: **ADR-05 — operator-triggered Cloud Run Job for private schema migrations.**
+
+### User
+
+Awesome Work!!!
+
+ADR-05 approved
+
+### Assistant
+
+ADR-05 is approved. I’ll record controlled in-GCP migrations while keeping ADR-06 through ADR-08 and implementation pending.
+
+### Assistant
+
+- ADR-05 recorded as approved in `docs/decisions/ARCHITECTURE.md:13`.
+- Updated assumptions, delivery status, progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-06 through ADR-08 remain pending; implementation is blocked.
+
+Next: **ADR-06 — Secret Manager with least-privilege runtime access and Terraform write-only secret inputs.**
+
+### User
+
+Awesome Work!!!
+
+ADR-06 approved
+
+### Assistant
+
+ADR-06 is approved. I’ll record the Secret Manager and write-only input pattern while keeping ADR-07, ADR-08, and implementation pending.
+
+### Assistant
+
+- ADR-06 recorded as approved in `docs/decisions/ARCHITECTURE.md:14`.
+- Updated assumptions, delivery status, progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-07 and ADR-08 remain pending; implementation is blocked.
+
+Next: **ADR-07 — Terraform ownership with thin Terragrunt/Go Task orchestration and Terraform-created GCS remote state.**
+
+### User
+
+Awesome Work!!!
+
+ADR-07 approved
+
+### Assistant
+
+ADR-07 is approved. I’ll record the Terraform/Terragrunt/Go Task ownership model while keeping ADR-08 and implementation pending.
+
+### Assistant
+
+- ADR-07 recorded as approved in `docs/decisions/ARCHITECTURE.md:15`.
+- Updated assumptions, delivery status, progress, transcript, and time log.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- ADR-08 and the exact candidate name remain pending; implementation is blocked.
+
+Next: **ADR-08 — optional GitHub PR Terraform plan using repository-restricted OIDC Workload Identity Federation.**
+
+### User
+
+Awesome Work!!!
+
+ADR-08 approved
+
+### Assistant
+
+ADR-08 is approved. I’ll close the architecture decision set, leaving only exact candidate-name confirmation and explicit implementation authorization outstanding.
+
+### Assistant
+
+- ADR-08 recorded as approved in `docs/decisions/ARCHITECTURE.md:16`.
+- All ADRs are now approved.
+- Validation passed; `CLARIFICATIONS.md` remains unchanged.
+- Implementation and cloud provisioning remain blocked.
+
+Two gates remain:
+
+1. Confirm the exact submitted candidate name is **Adam Keinan**.
+2. Explicitly authorize advancement to implementation.
+
+### User
+
+Awesome Work!!!
+
+1. Confirmed: Exact submitted candidate name is Adam Keinan.
+2. Please proceed to implemetation phase. You're authorized to advznce on all aspects.
+
+### Assistant
+
+Candidate name and implementation are approved. I’ll first lock the approved Phase 02 documentation into an atomic commit, then implement and validate the application and Terraform locally; the charter’s separate cloud-provisioning gate remains in force.
+
+### Assistant
+
+The local toolchain exposes one implementation constraint: Terraform 1.5.7 cannot support the approved write-only secret arguments, so the project must pin Terraform 1.11+ and validation must use a compatible binary. First I’m recording the implementation gate and final candidate name, then I’ll commit the approved design baseline.
