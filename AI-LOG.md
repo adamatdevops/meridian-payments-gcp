@@ -13246,3 +13246,27 @@ The README integration is complete. I’m running repository checks now, then I�
 - Added editable Mermaid sources and rendered SVGs under `docs/diagrams/`.
 - Visual inspection, Mermaid rendering, Markdown lint and pre-commit validation pass.
 - Updated PR `#3`; merge remains approval-gated.
+
+### User
+
+I want this checks to be only on PR or once few hours
+
+### Assistant
+
+I’ll change the quality workflows from push-based execution to pull requests plus a periodic schedule, keeping manual dispatch available.
+
+### Assistant
+
+All three currently run on pull requests and every `main` push. I’m removing push triggers and adding staggered six-hour schedules to reduce redundant runs.
+
+### Assistant
+
+The trigger changes pass YAML and GitHub Actions validation. I’m recording the governance evidence, then I’ll push this as a separate workflow commit to PR `#3`.
+
+### Assistant
+
+**Updated**
+
+- Changed all three quality workflows to run on pull requests targeting `main`, every six hours on staggered UTC schedules, or manually.
+- Removed push triggers, so merges and direct pushes no longer start duplicate runs.
+- YAML, GitHub Actions and pre-commit validation pass; updated PR `#3`.
