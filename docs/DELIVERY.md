@@ -1,6 +1,6 @@
 # Delivery Design
 
-Status: Phase 03 local implementation in progress; cloud provisioning remains candidate approval-gated.
+Status: Phase 03 local implementation complete; cloud provisioning remains candidate approval-gated.
 
 The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. Local implementation is authorized; deployment and cloud provisioning remain blocked until the candidate explicitly approves that gate.
 
@@ -10,7 +10,7 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. Local
 |---|---|---|
 | Discovery and requirements | Complete | Approved requirements, objections and gaps; immutable standalone clarification commit. |
 | Architecture | Complete | ADR-01 through ADR-08 and exact candidate name approved. |
-| Implementation | Authorized | Build and validate locally; do not provision cloud resources. |
+| Implementation | Complete | Application, infrastructure code, orchestration and local validation pass. |
 | Deployment and cloud changes | Blocked | Separate candidate approval required before provisioning. |
 | Submission and teardown | Pending | Live evidence, reviewer access, submission email and later teardown approval. |
 
