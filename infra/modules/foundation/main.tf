@@ -204,6 +204,12 @@ resource "google_project_iam_member" "migration_cloud_sql" {
   member  = "serviceAccount:${google_service_account.migration.email}"
 }
 
+resource "google_project_iam_member" "assessment_reviewer" {
+  project = var.project_id
+  role    = "roles/viewer"
+  member  = var.reviewer_member
+}
+
 resource "google_secret_manager_secret_iam_member" "app_database_password" {
   project   = var.project_id
   secret_id = google_secret_manager_secret.database_password.secret_id

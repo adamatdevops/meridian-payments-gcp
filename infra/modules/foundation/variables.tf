@@ -14,6 +14,17 @@ variable "name_prefix" {
   default     = "meridian-poc"
 }
 
+variable "reviewer_member" {
+  description = "IAM member granted project Viewer access for assessment review."
+  type        = string
+  default     = "user:gcp-hr@comm-it.cloud"
+
+  validation {
+    condition     = can(regex("^(user|group):[^@\\s]+@[^@\\s]+$", var.reviewer_member))
+    error_message = "The reviewer member must be a user: or group: principal with an email address."
+  }
+}
+
 variable "database_name" {
   description = "PostgreSQL database name."
   type        = string
