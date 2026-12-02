@@ -1,6 +1,6 @@
 # Delivery Design
 
-Status: Phase 04 deployment complete and verified; final submission remains candidate approval-gated.
+Status: Phase 05 submission package published; final email handoff is ready.
 
 The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The candidate approved cloud provisioning and deployment on 2026-12-02.
 
@@ -12,7 +12,8 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The c
 | Architecture | Complete | ADR-01 through ADR-08 and exact candidate name approved. |
 | Implementation | Complete | Application, infrastructure code, orchestration and local validation pass. |
 | Deployment and cloud changes | Complete | Live contract, migration, private database, reviewer IAM and clean plans verified. |
-| Submission and teardown | Pending | Repository remote, submission approval and later teardown approval. |
+| Submission | Ready | Public repository, live URL and reviewer GCP access verified. |
+| Teardown | Pending | Keep the environment live through review; later teardown approval is required. |
 
 ## Live Evidence
 
@@ -23,6 +24,13 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The c
 - Migration execution `meridian-poc-migration-8w7pt` completed successfully.
 - Cloud SQL `meridian-poc-postgres` has private address `10.102.189.3` and public IPv4 disabled.
 - `group:gcp-hr@comm-it.cloud` has `roles/viewer`; both Terraform layers report no changes.
+
+## Publication Evidence
+
+- Public repository: <https://github.com/adamatdevops/meridian-payments-gcp>.
+- Publication merge `012ce46d333ab52fa288b2e97146b4dee815e4fc` preserves the repository's initial MIT license without rewriting history; tag `submission-v1` identifies the final package.
+- Gitleaks scanned all 15 commits with no leaks; GitHub reports zero secret-scanning alerts.
+- Secret scanning, push protection, Dependabot security updates and protected `main` are enabled.
 
 ## Mandatory Delivery Checklist
 
@@ -41,7 +49,7 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The c
 1. Build and validate locally without cloud changes.
 2. Approve cloud provisioning and deployment. Complete.
 3. Deploy, verify the live contract and collect submission evidence. Complete.
-4. Configure the intended Git remote and approve final submission; keep the environment available through review.
+4. Configure the intended Git remote and approve final submission; keep the environment available through review. Complete.
 5. Approve and execute teardown after review.
 
 The GitHub Actions Terraform plan is bonus scope and must not displace a mandatory item.

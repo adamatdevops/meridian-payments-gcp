@@ -18,7 +18,7 @@ Status: Phase 01 approved on 2026-12-02. Customer-facing gaps are resolved in `A
 | GAP-I02 | `/health` failure body, HTTP status and timeout are unspecified. | Failure shape and status are resolved in `ASSUMPTIONS.md` A-02; timeout remains an implementation detail. |
 | GAP-I03 | The GCS backend bucket must pre-exist backend initialization. | Bootstrap and state migration are resolved in `ASSUMPTIONS.md` A-05 and proposed in ADR-07. |
 | GAP-I04 | Initial synthetic values and ownership for both secrets are unspecified. | Synthetic inputs are resolved in `ASSUMPTIONS.md` A-03; write-only handling is proposed in ADR-06. |
-| GAP-I05 | No Git remote exists, but repository and reviewer access are mandatory submissions. | Configure the intended remote before publishing, without asking Meridian. |
+| GAP-I05 | No Git remote exists, but repository and reviewer access are mandatory submissions. | Resolved with the public repository `https://github.com/adamatdevops/meridian-payments-gcp`. |
 | GAP-I06 | Actual work time before the first known nine-minute entry is unknown. | Candidate reconstructs if possible; otherwise disclose the uncertainty honestly. |
 | GAP-I07 | The original Codex Desktop transcript was not previously present in `AI-LOG.md`. | Preserve the complete retrieved conversation and continue logging every session. |
 

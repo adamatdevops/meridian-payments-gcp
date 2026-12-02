@@ -2,6 +2,8 @@
 
 Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 
+Repository: <https://github.com/adamatdevops/meridian-payments-gcp>.
+
 ## Architecture
 
 A public Cloud Run service exposes `GET /health`. On every request it runs `SELECT 1` against private-only Cloud SQL for PostgreSQL and reads both Secret Manager values under its dedicated service account.
@@ -42,7 +44,7 @@ Notable corrections are preserved in `AI-LOG.md`: enterprise over-scope was reje
 
 At line 12517, implementation validation replaced an imported ignore list that hid `app/cmd`; the same session also rejected Terraform 1.5 for write-only secrets.
 
-Known tracked time is 173 minutes plus earlier uncaptured work; Phase 03 local implementation used 58 minutes and Phase 04 cloud work used 53 minutes. The unresolved earlier total remains explicitly disclosed.
+Known tracked time is 186 minutes plus earlier uncaptured work; Phase 03 local implementation used 58 minutes, Phase 04 cloud work used 53 minutes, and final publication used 13 minutes. The unresolved earlier total remains explicitly disclosed.
 
 Deployment evidence: project `project-9002d9b5-8808-4302-879`, revision `meridian-poc-api-00001-5h7`, commit `2645b61`, image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`. The live contract, migration job, private-only database, reviewer access and zero-drift plans were verified.
 
