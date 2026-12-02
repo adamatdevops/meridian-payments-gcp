@@ -1,0 +1,183 @@
+version: "3"
+
+vars:
+  REGION: '{{default "europe-west1" .GCP_REGION}}'
+
+tasks:
+  require-terraform:
+    internal: true
+    preconditions:
+      - sh: terraform version -json | jq -e '.terraform_version | split(".") | map(tonumber) | .[0] > 1 or (.[0] == 1 and .[1] >= 11)' >/dev/null
+        msg: Terraform 1.11 or newer is required.
+
+  require-terragrunt:
+    internal: true
+    preconditions:
+      - sh: test "$(terragrunt --version | sed -E 's/.*v([0-9]+).*/\1/')" -ge 1
+        msg: Terragrunt 1.0 or newer is required.
+
+  require-inputs:
+    internal: true
+    requires:
+      vars: [GCP_PROJECT_ID, TF_STATE_BUCKET]
+
+  require-cloud-approval:
+    internal: true
+    preconditions:
+      - sh: test "{{.ALLOW_CLOUD_CHANGES}}" = "yes"
+        msg: Set ALLOW_CLOUD_CHANGES=yes only after explicit cloud-change approval.
+
+  require-secrets:
+    internal: true
+    requires:
+      vars: [TF_VAR_database_password, TF_VAR_third_party_token]
+
+  require-release:
+    internal: true
+    requires:
+      vars: [GIT_COMMIT, MERIDIAN_IMAGE]
+
+  fmt:
+    desc: Check Terraform and Terragrunt formatting.
+    cmds:
+      - terraform fmt -check -recursive infra
+      - terragrunt hcl fmt --check --working-dir infra/live
+
+  validate:
+    desc: Validate Terraform modules without cloud credentials.
+    cmds:
+      - terraform -chdir=infra/bootstrap init -backend=false
+      - terraform -chdir=infra/bootstrap validate
+      - terraform -chdir=infra/modules/foundation init -backend=false
+      - terraform -chdir=infra/modules/foundation validate
+      - terraform -chdir=infra/modules/service init -backend=false
+      - terraform -chdir=infra/modules/service validate
+
+  check:
+    desc: Run local infrastructure checks.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: fmt
+      - task: validate
+
+  bootstrap:
+    desc: Create the state bucket, then migrate its local bootstrap state to GCS.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: require-inputs
+      - task: require-cloud-approval
+      - terraform -chdir=infra/bootstrap init
+      - >-
+        terraform -chdir=infra/bootstrap apply
+        -var="project_id={{.GCP_PROJECT_ID}}"
+        -var="region={{.REGION}}"
+        -var="state_bucket_name={{.TF_STATE_BUCKET}}"
+      - printf 'terraform {\n  backend "gcs" {}\n}\n' > infra/bootstrap/backend.tf
+      - >-
+        terraform -chdir=infra/bootstrap init -migrate-state -force-copy
+        -backend-config="bucket={{.TF_STATE_BUCKET}}"
+        -backend-config="prefix=meridian/bootstrap"
+
+  foundation:
+    desc: Apply foundational networking, database, identity, and secret resources.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: require-inputs
+      - task: require-cloud-approval
+      - task: require-secrets
+      - >-
+        terragrunt --non-interactive --working-dir infra/live/foundation apply
+
+  publish:
+    desc: Build and publish the immutable application image.
+    cmds:
+      - task: require-cloud-approval
+      - task: require-release
+      - task: :app:image
+      - gcloud auth configure-docker "{{.REGION}}-docker.pkg.dev" --quiet
+      - docker push "{{.MERIDIAN_IMAGE}}"
+
+  service:
+    desc: Apply the Cloud Run service and migration job.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: require-inputs
+      - task: require-cloud-approval
+      - task: require-release
+      - >-
+        terragrunt --non-interactive --working-dir infra/live/service apply
+
+  migrate:
+    desc: Run the operator-triggered database migration job.
+    cmds:
+      - task: require-inputs
+      - task: require-cloud-approval
+      - >-
+        gcloud run jobs execute meridian-poc-migration
+        --project "{{.GCP_PROJECT_ID}}"
+        --region "{{.REGION}}"
+        --wait
+
+  plan:
+    desc: Plan foundation and service changes.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: require-inputs
+      - task: require-secrets
+      - task: require-release
+      - terragrunt --non-interactive --working-dir infra/live run --all -- plan
+
+  deploy:
+    desc: Execute the approved deployment sequence.
+    cmds:
+      - task: bootstrap
+      - task: foundation
+      - task: publish
+      - task: service
+      - task: migrate
+      - task: verify
+
+  verify:
+    desc: Verify the exact deployed health contract.
+    cmds:
+      - |-
+        service_url="${SERVICE_URL:-$(terragrunt --working-dir infra/live/service output -- -raw service_url)}"
+        curl --fail --silent --show-error "$service_url/health" |
+          jq -e --arg candidate "Adam Keinan" --arg region "{{.REGION}}" \
+          'keys == ["candidate", "commit", "db", "region", "secret"] and
+          .candidate == $candidate and .region == $region and
+          .db == "ok" and .secret == "ok" and
+          (.commit | test("^[0-9a-f]{7,12}$"))'
+
+  destroy:
+    desc: Destroy the service, foundation, and remote-state bucket after review.
+    preconditions:
+      - sh: test "{{.ALLOW_DESTROY}}" = "yes"
+        msg: Set ALLOW_DESTROY=yes only after explicit destructive-operation approval.
+    cmds:
+      - task: require-terraform
+      - task: require-terragrunt
+      - task: require-inputs
+      - task: require-secrets
+      - terragrunt --non-interactive --working-dir infra/live/service destroy
+      - CLOUD_SQL_DELETION_PROTECTION=false terragrunt --non-interactive --working-dir infra/live/foundation apply
+      - CLOUD_SQL_DELETION_PROTECTION=false terragrunt --non-interactive --working-dir infra/live/foundation destroy
+      - >-
+        terraform -chdir=infra/bootstrap apply
+        -var="project_id={{.GCP_PROJECT_ID}}"
+        -var="region={{.REGION}}"
+        -var="state_bucket_name={{.TF_STATE_BUCKET}}"
+        -var="force_destroy=true"
+      - rm infra/bootstrap/backend.tf
+      - terraform -chdir=infra/bootstrap init -migrate-state -force-copy
+      - >-
+        terraform -chdir=infra/bootstrap destroy
+        -var="project_id={{.GCP_PROJECT_ID}}"
+        -var="region={{.REGION}}"
+        -var="state_bucket_name={{.TF_STATE_BUCKET}}"
+        -var="force_destroy=true"

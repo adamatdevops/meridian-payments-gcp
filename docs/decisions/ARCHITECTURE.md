@@ -1,6 +1,6 @@
 # Proposed Architecture Decisions
 
-Status: ADR-01 through ADR-08 approved on 2026-12-02. Architecture approval does not authorize implementation or cloud changes.
+Status: ADR-01 through ADR-08 approved on 2026-12-02. Local implementation is authorized; cloud changes remain separately approval-gated.
 
 ## Decision Summary
 

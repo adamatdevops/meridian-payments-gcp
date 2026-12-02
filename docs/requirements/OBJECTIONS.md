@@ -6,7 +6,11 @@ Status: Phase 01 approved on 2026-12-02. These are the material objections raise
 
 **Brief:** Use the default VPC because Cloud SQL private IP requires the application and database to use the same VPC.
 
-**Objection:** Private Cloud SQL connectivity requires a supported network path, not the default network specifically. Private services access associates Cloud SQL with a selected consumer VPC; Private Service Connect can support multiple consumer VPCs. Google's default VPC is auto mode with pre-populated firewall rules, while custom mode is more flexible and better suited to production-shaped design. The stated premise therefore does not justify accepting the default network.
+**Objection:** Private Cloud SQL connectivity requires a supported network path, not the default network specifically. Private services access associates Cloud SQL with a selected consumer VPC; Private Service Connect can support multiple consumer VPCs.
+
+Google's default VPC is auto mode with pre-populated firewall rules, while custom mode is more flexible and better suited to production-shaped design.
+
+The stated premise therefore does not justify accepting the default network.
 
 **Disposition:** Reject the default-VPC mandate. Select the smallest suitable private connectivity pattern during the approved architecture phase.
 
@@ -26,7 +30,9 @@ Status: Phase 01 approved on 2026-12-02. These are the material objections raise
 
 **Brief:** Keep Cloud SQL off the internet while developers run migrations from laptops.
 
-**Objection:** The Cloud SQL Auth Proxy authenticates and encrypts a connection but does not create network reachability. A proxy using private IP must already have access to the connected VPC. Direct laptop migrations therefore require an existing private path such as VPN, or migrations must run from a controlled workload that has private connectivity.
+**Objection:** The Cloud SQL Auth Proxy authenticates and encrypts a connection but does not create network reachability. A proxy using private IP must already have access to the connected VPC. Direct laptop migrations therefore require an existing private path such as VPN.
+
+Alternatively, migrations must run from a controlled workload that has private connectivity.
 
 **Disposition:** Preserve the no-public-IP requirement and clarify the acceptable migration execution path.
 

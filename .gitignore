@@ -1,7 +1,37 @@
-# Local validation artifacts
-/tmp/
-/.playwright-cli/
-
-# Local agent workflow state and unmodified Grid source import
+# Local agent and editor state
 /.workspace/runtime/
+/.codex/
+/.cursor/
+/.history/
+/.playwright-cli/
+/.vscode/
+/.idea/
+
+# Company-provided assessment material; never publish
+/assignment/
 /scipts/
+/tmp/
+
+# Environment and secret material
+.env
+.env.*
+!.env.example
+*.tfvars
+*.tfvars.json
+
+# Terraform and Terragrunt runtime files
+**/.terraform/
+**/.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+*.tfplan
+backend.tf
+provider.tf
+
+# Build, test, and operating-system artifacts
+/app/bin/
+coverage.out
+*.log
+*.tmp
+*.swp
+.DS_Store

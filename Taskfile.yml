@@ -1,0 +1,46 @@
+version: "3"
+
+silent: true
+
+includes:
+  app: tasks/app.yml
+  infra: tasks/infra.yml
+
+tasks:
+  default:
+    desc: Run all local validation.
+    cmds:
+      - task: check
+
+  check:
+    desc: Format, test, and validate the project locally.
+    cmds:
+      - task: app:check
+      - task: infra:check
+      - task: docs
+
+  docs:
+    desc: Lint project documentation and YAML.
+    cmds:
+      - markdownlint-cli2 README.md ASSUMPTIONS.md CLARIFICATIONS.md 'docs/**/*.md'
+      - yamllint Taskfile.yml tasks
+
+  plan:
+    desc: Plan all cloud changes without applying them.
+    cmds:
+      - task: infra:plan
+
+  deploy:
+    desc: Provision infrastructure, publish the image, and deploy the service.
+    cmds:
+      - task: infra:deploy
+
+  verify:
+    desc: Verify the deployed health endpoint.
+    cmds:
+      - task: infra:verify
+
+  destroy:
+    desc: Destroy service and foundation after the review window.
+    cmds:
+      - task: infra:destroy

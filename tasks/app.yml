@@ -1,0 +1,35 @@
+version: "3"
+
+tasks:
+  fmt:
+    desc: Check Go formatting.
+    dir: app
+    cmds:
+      - test -z "$(gofmt -l .)"
+
+  test:
+    desc: Run Go unit and contract tests.
+    dir: app
+    cmds:
+      - go test ./...
+
+  vet:
+    desc: Run Go static analysis.
+    dir: app
+    cmds:
+      - go vet ./...
+
+  check:
+    desc: Run all application checks.
+    cmds:
+      - task: fmt
+      - task: test
+      - task: vet
+
+  image:
+    desc: Build the immutable application image locally.
+    dir: app
+    requires:
+      vars: [MERIDIAN_IMAGE]
+    cmds:
+      - docker build --tag "{{.MERIDIAN_IMAGE}}" .

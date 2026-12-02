@@ -1,8 +1,8 @@
 # Delivery Design
 
-Status: Phase 02 proposal prepared; candidate approval required.
+Status: Phase 03 local implementation in progress; cloud provisioning remains candidate approval-gated.
 
-The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. Implementation, deployment and cloud provisioning remain blocked until the candidate explicitly approves the relevant gates.
+The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. Local implementation is authorized; deployment and cloud provisioning remain blocked until the candidate explicitly approves that gate.
 
 ## Phase Status
 
