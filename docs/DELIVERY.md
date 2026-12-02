@@ -31,6 +31,7 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The c
 - Publication merge `012ce46d333ab52fa288b2e97146b4dee815e4fc` preserves the repository's initial MIT license without rewriting history; tag `submission-v1` identifies the final package.
 - Gitleaks scanned all 15 commits with no leaks; GitHub reports zero secret-scanning alerts.
 - Secret scanning, push protection, Dependabot security updates and protected `main` are enabled.
+- Pull request [#2](https://github.com/adamatdevops/meridian-payments-gcp/pull/2) adds passing CodeQL, Go, Gitleaks and pre-commit workflows; explicit merge approval was granted.
 
 ## Mandatory Delivery Checklist
 

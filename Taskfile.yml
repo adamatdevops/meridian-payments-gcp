@@ -23,7 +23,7 @@ tasks:
     desc: Lint project documentation and YAML.
     cmds:
       - markdownlint-cli2 README.md ASSUMPTIONS.md CLARIFICATIONS.md 'docs/**/*.md'
-      - yamllint Taskfile.yml tasks
+      - yamllint Taskfile.yml tasks .pre-commit-config.yaml .github/workflows
 
   plan:
     desc: Plan all cloud changes without applying them.
