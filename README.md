@@ -36,6 +36,8 @@ task verify
 
 The bonus PR pipeline would use GitHub OIDC to repository-restricted Workload Identity Federation, read/plan permissions only, and no pull-request apply; it awaits the final GitHub repository identifiers.
 
+GitHub Actions runs CodeQL with Go checks, a full-history Gitleaks scan, and repository-wide pre-commit hooks without cloud credentials.
+
 ## AI and Reflection
 
 OpenAI Codex CLI/Desktop and Cursor were used; model identifiers were not exposed consistently. AI generated approximately 95% of implementation code, while the candidate retained requirements, architecture and approval authority.
