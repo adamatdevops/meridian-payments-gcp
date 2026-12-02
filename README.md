@@ -1,5 +1,9 @@
 # Meridian Payments Google Cloud POC
 
+[![Code Review](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml)
+[![Pre-commit](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml)
+[![Secret Scan](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml)
+
 Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 
 Repository: <https://github.com/adamatdevops/meridian-payments-gcp>.

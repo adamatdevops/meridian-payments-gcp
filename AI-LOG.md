@@ -13105,3 +13105,25 @@ The approval commit is pushed. GitHub is rerunning the protected checks; I’ll 
 - `CLARIFICATIONS.md` remains unchanged, no cloud resources were modified, and the live environment remains available for review.
 
 The only remaining gate is separately approved post-review teardown.
+
+### User
+
+Awesome Work!!!
+
+Please add status badges
+
+### Assistant
+
+I’ll inspect the current README and workflows, then add accurate badges.
+
+### Assistant
+
+The three workflow badges map cleanly to existing checks. I’m confirming project constraints, then I’ll add them without changing the README’s visual structure.
+
+### Assistant
+
+**Added**
+
+- Added `main` status badges for Code Review, Pre-commit and Secret Scan to `README.md`.
+- Markdown, badge targets and repository checks pass; `CLARIFICATIONS.md` remains unchanged.
+- Changes are committed and available in pull request `#3` for merge approval.
