@@ -1,13 +1,7 @@
 # Meridian Payments Google Cloud POC
 
-[![Code Review](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml)
-[![Pre-commit](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml)
-[![Secret Scan](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml)
-[![Terraform](https://img.shields.io/badge/Terraform-%E2%89%A51.11-844FBA?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform/install)
-[![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Deployed-4285F4?logo=googlecloud&logoColor=white)](https://meridian-poc-api-dewttaibka-ew.a.run.app/health)
-[![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev/)
-[![Terragrunt](https://img.shields.io/badge/Terragrunt-%E2%89%A51.0-5C4EE5?logo=terragrunt&logoColor=white)](https://terragrunt.gruntwork.io/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Enabled-2088FF?logo=githubactions&logoColor=white)](https://github.com/adamatdevops/meridian-payments-gcp/actions)
+[![Code Review][code-review-badge]][code-review-workflow] [![Pre-commit][pre-commit-badge]][pre-commit-workflow] [![Secret Scan][secret-scan-badge]][secret-scan-workflow]\
+[![Terraform][terraform-badge]][terraform-docs] [![Google Cloud][gcp-badge]][health-endpoint] [![Go][go-badge]][go-docs] [![Terragrunt][terragrunt-badge]][terragrunt-docs] [![GitHub Actions][github-actions-badge]][github-actions]
 
 Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 
@@ -60,3 +54,20 @@ Known tracked time is 246 minutes plus earlier uncaptured work; Phase 03 impleme
 Deployment evidence: project `project-9002d9b5-8808-4302-879`, revision `meridian-poc-api-00001-5h7`, commit `2645b61`, image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`. The live contract, migration job, private-only database, reviewer access and zero-drift plans were verified.
 
 With more time, I would add the repository-specific WIF plan workflow, exercise dependency failure paths, and rehearse restore and migration rollback procedures.
+
+[code-review-badge]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main
+[code-review-workflow]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml
+[pre-commit-badge]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main
+[pre-commit-workflow]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml
+[secret-scan-badge]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main
+[secret-scan-workflow]: https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml
+[terraform-badge]: https://img.shields.io/badge/Terraform-%E2%89%A51.11-844FBA?logo=terraform&logoColor=white
+[terraform-docs]: https://developer.hashicorp.com/terraform/install
+[gcp-badge]: https://img.shields.io/badge/Google%20Cloud-Deployed-4285F4?logo=googlecloud&logoColor=white
+[health-endpoint]: https://meridian-poc-api-dewttaibka-ew.a.run.app/health
+[go-badge]: https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white
+[go-docs]: https://go.dev/
+[terragrunt-badge]: https://img.shields.io/badge/Terragrunt-%E2%89%A51.0-5C4EE5?logo=terragrunt&logoColor=white
+[terragrunt-docs]: https://terragrunt.gruntwork.io/
+[github-actions-badge]: https://img.shields.io/badge/GitHub%20Actions-Enabled-2088FF?logo=githubactions&logoColor=white
+[github-actions]: https://github.com/adamatdevops/meridian-payments-gcp/actions

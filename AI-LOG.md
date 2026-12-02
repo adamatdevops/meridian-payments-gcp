@@ -13172,3 +13172,18 @@ Versions are confirmed from the repository. I’m adding the three badges and va
 - Added Go `1.26`, Terragrunt `>=1.0` and GitHub Actions badges to `README.md`.
 - Updated pull request `#3`; Markdown, pre-commit and badge endpoint validation pass.
 - Preserved the 300-minute assessment total and tracked this separately as explicitly authorized post-limit work.
+
+### User
+
+Please arrange all the badges horizontally. if needed, in two rows
+
+### Assistant
+
+I’ll reformat the eight badges into two horizontal rows without weakening Markdown linting.
+
+### Assistant
+
+**Updated**
+
+- Arranged all eight badges into two horizontal rows in `README.md`: workflow checks first, then platform and toolchain status.
+- Used reference-style Markdown to preserve readability and lint compliance; updated pull request `#3`.
