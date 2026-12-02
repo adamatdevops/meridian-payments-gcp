@@ -4,6 +4,8 @@ locals {
   state_bucket = get_env("TF_STATE_BUCKET")
 }
 
+terraform_binary = "terraform"
+
 remote_state {
   backend = "gcs"
 

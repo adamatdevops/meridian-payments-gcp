@@ -17,7 +17,7 @@ variable "name_prefix" {
 variable "reviewer_member" {
   description = "IAM member granted project Viewer access for assessment review."
   type        = string
-  default     = "user:gcp-hr@comm-it.cloud"
+  default     = "group:gcp-hr@comm-it.cloud"
 
   validation {
     condition     = can(regex("^(user|group):[^@\\s]+@[^@\\s]+$", var.reviewer_member))
