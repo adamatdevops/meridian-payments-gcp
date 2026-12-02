@@ -12587,3 +12587,173 @@ Final checks are green. I’m recording the authentic session and elapsed time b
 - No cloud resources were changed, and no push occurred because no Git remote is configured.
 
 Next gate: explicitly approve cloud provisioning and deployment.
+
+### User
+
+Awesome Work!!!
+
+Please proceed. You're authorized to advance to cloud provisioning and deployment on all aspects.
+
+### Assistant
+
+Cloud provisioning is approved. I’ll verify account/project context and safeguards before applying anything.
+
+### Assistant
+
+Provisioning is approved; I’m validating cloud identity and deployment safeguards first.
+
+### Assistant
+
+Cloud attribution and Git state are clean. Next I’m checking project metadata and Terraform inputs before any API call.
+
+### Assistant
+
+The project requires reviewer Viewer access, so I’ll add that declaratively after confirming the active GCP project and billing context.
+
+### Assistant
+
+Authentication is active, but no default project is configured. I’m listing accessible projects to select the intended assessment target safely.
+
+### Assistant
+
+The stored Google credentials are expired. I need to refresh both gcloud and Terraform application-default authentication before provisioning can continue.
+
+### Assistant
+
+Please complete the Google sign-in in the opened browser; I’ll resume automatically afterward.
+
+### User
+
+retry
+
+### Assistant
+
+I’ll restart the browser sign-in flow cleanly now.
+
+### Assistant
+
+gcloud login is refreshed. I’m now refreshing Terraform’s application-default credentials.
+
+### Assistant
+
+One active project is available. I’ll validate billing and permissions, then add the required reviewer IAM binding before provisioning.
+
+### Assistant
+
+Billing is currently disabled, so provisioning cannot start yet. I’m checking whether the linked billing account is open while preparing the required Terraform-managed reviewer access.
+
+### User
+
+NOTE: Please clean the cloud environment from other resources. Every other resource is from legacy and deprecated projects.
+
+### Assistant
+
+Understood. I’ll inventory the sole project, remove legacy resources while preserving the project itself, then deploy only this assessment stack.
+
+### Assistant
+
+Inventory shows no user-created legacy resources—only the project, system log buckets, and enabled APIs—so there is nothing safe or necessary to delete. I’m checking for an open billing account next.
+
+### Assistant
+
+No open billing account is available, which blocks all billable provisioning. I’ll finish the Terraform reviewer-access requirement and local validation while you reopen or create billing.
+
+### Assistant
+
+Reviewer IAM validation passes. I’m recording the deployment attempt and blocker accurately before pausing for the required billing action.
+
+### Assistant
+
+The only remaining prerequisite is billing. I’m committing the validated reviewer-access change atomically, then I’ll open the billing page for the required account action.
+
+### Assistant
+
+Provisioning is paused on billing:
+
+- Project inventory found no user-created legacy resources to delete.
+- Billing account `015574-E5A700-C958C2` is closed; no open account is available.
+- Opened the billing page for you to reactivate billing or add a payment method.
+- Added Terraform-managed reviewer Viewer access at `infra/modules/foundation/main.tf:207`.
+- Validation passes; committed as `8e3af2d`.
+
+Once billing is active, reply **ready** and I’ll continue deployment.
+
+### User
+
+Billing is active
+
+### Assistant
+
+Billing is active; I’ll verify it, set ADC quota context, then begin guarded Terraform provisioning.
+
+### Assistant
+
+Billing and quota context are confirmed. I’m creating isolated synthetic secrets in-memory and bootstrapping remote state.
+
+### Assistant
+
+Remote state is created and migrated successfully. Next I’m provisioning networking, identities, secrets, reviewer IAM, and private Cloud SQL.
+
+### Assistant
+
+Foundation stopped before creating resources because Terragrunt auto-selected OpenTofu 1.9 instead of the required Terraform 1.11+. I’m pinning Terragrunt to the validated Terraform binary, then rerunning.
+
+### Assistant
+
+Foundation resources are created; the only failure identified the reviewer address as a Google Group, not a user. I’m correcting the principal type and reconciling Terraform state.
+
+### Assistant
+
+Foundation is complete and reviewer access is active. Before publishing, I’m committing the two deployment-discovered fixes so the image reports the exact deployed SHA.
+
+### Assistant
+
+Foundation is healthy and reproducibly pinned. I’m building and pushing immutable image `3cfa6e5`, then applying Cloud Run.
+
+### Assistant
+
+Image `3cfa6e5` is published with digest `sha256:4d04…519a2`. I’m applying the Cloud Run service and migration job now.
+
+### Assistant
+
+Cloud Run rejected the locally built ARM image. I’m fixing the image task to build `linux/amd64`, republishing the same immutable SHA, and reconciling the failed service creation.
+
+### Assistant
+
+The foundation is live; I’m finishing the amd64 publish, service deployment, and verification.
+
+### Assistant
+
+The amd64 build hit a Go/QEMU crash. I’m adjusting the Dockerfile to cross-compile natively, avoiding emulation.
+
+### Assistant
+
+Cross-compilation works. I’m committing the provenance fix, then republishing under the matching commit tag.
+
+### Assistant
+
+The immutable image now matches commit `2645b61`. Next I’m deploying Cloud Run and the migration job.
+
+### Assistant
+
+Deployment and migration succeeded. I’m now checking the public contract, database path, IAM, and zero-drift plans.
+
+### Assistant
+
+All live checks are green with zero Terraform drift. I’m recording the deployment evidence and authentic session log.
+
+### Assistant
+
+Deployment evidence is documented. I’m running the final repository checks, then I’ll commit the handoff.
+
+### Assistant
+
+**Deployment Complete**
+
+- Live endpoint: `https://meridian-poc-api-dewttaibka-ew.a.run.app/health`.
+- Deployed commit `2645b61`; revision `meridian-poc-api-00001-5h7`; image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`.
+- Verified the exact health contract, successful migration, private-only Cloud SQL, reviewer Viewer access, zero Terraform drift, non-root amd64 image, and zero HIGH/CRITICAL image vulnerabilities.
+- Recorded live evidence and the authentic session in `README.md`, `docs/DELIVERY.md`, `AI-LOG.md`, and `.workspace/` context.
+- `CLARIFICATIONS.md` remains unchanged. No Git remote is configured, so nothing was pushed and no pull request was opened.
+
+Next gate: configure the intended remote and approve final submission. Teardown remains separately approval-gated.

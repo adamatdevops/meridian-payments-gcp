@@ -1,6 +1,6 @@
 # Meridian Payments Google Cloud POC
 
-Status: implemented and validated locally; cloud provisioning and the live URL await explicit approval.
+Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 
 ## Architecture
 
@@ -42,6 +42,8 @@ Notable corrections are preserved in `AI-LOG.md`: enterprise over-scope was reje
 
 At line 12517, implementation validation replaced an imported ignore list that hid `app/cmd`; the same session also rejected Terraform 1.5 for write-only secrets.
 
-Known tracked time is 120 minutes plus earlier uncaptured work; Phase 03 local implementation used 58 minutes. The unresolved earlier total remains explicitly disclosed.
+Known tracked time is 173 minutes plus earlier uncaptured work; Phase 03 local implementation used 58 minutes and Phase 04 cloud work used 53 minutes. The unresolved earlier total remains explicitly disclosed.
 
-With more time, I would deploy and capture live evidence, add the repository-specific WIF plan workflow, exercise failure paths against real GCP dependencies, and rehearse restore and migration rollback procedures.
+Deployment evidence: project `project-9002d9b5-8808-4302-879`, revision `meridian-poc-api-00001-5h7`, commit `2645b61`, image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`. The live contract, migration job, private-only database, reviewer access and zero-drift plans were verified.
+
+With more time, I would add the repository-specific WIF plan workflow, exercise dependency failure paths, and rehearse restore and migration rollback procedures.
