@@ -13187,3 +13187,19 @@ I’ll reformat the eight badges into two horizontal rows without weakening Mark
 
 - Arranged all eight badges into two horizontal rows in `README.md`: workflow checks first, then platform and toolchain status.
 - Used reference-style Markdown to preserve readability and lint compliance; updated pull request `#3`.
+
+### User
+
+Centrlize the Title.
+Arrange the baged towords the center as well
+
+### Assistant
+
+I’ll center the title and both badge rows using GitHub-safe HTML, then revalidate PR `#3`.
+
+### Assistant
+
+**Updated**
+
+- Centered the README title and both badge rows while preserving the two-row grouping.
+- Markdown and pre-commit validation pass; pull request `#3` is updated.
