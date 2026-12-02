@@ -18,6 +18,10 @@ Repository: <https://github.com/adamatdevops/meridian-payments-gcp>.
 
 ## Architecture
 
+<p align="center">
+  <img src="docs/diagrams/architecture.svg" alt="Meridian Payments Google Cloud architecture" width="900">
+</p>
+
 A public Cloud Run service exposes `GET /health`. On every request it runs `SELECT 1` against private-only Cloud SQL for PostgreSQL and reads both Secret Manager values under its dedicated service account.
 
 Cloud Run Direct VPC egress reaches Cloud SQL through a custom VPC and private services access; the database has no public IPv4.
@@ -49,6 +53,14 @@ task verify
 The bonus PR pipeline would use GitHub OIDC to repository-restricted Workload Identity Federation, read/plan permissions only, and no pull-request apply; it awaits the final GitHub repository identifiers.
 
 GitHub Actions runs CodeQL with Go checks, a full-history Gitleaks scan, and repository-wide pre-commit hooks without cloud credentials.
+
+## Assignment Flow
+
+<p align="center">
+  <img src="docs/diagrams/assignment-flow.svg" alt="Meridian Payments gated assignment delivery flow" width="900">
+</p>
+
+Editable hand-drawn Mermaid sources are stored in `docs/diagrams/`.
 
 ## AI and Reflection
 

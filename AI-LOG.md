@@ -13203,3 +13203,46 @@ I’ll center the title and both badge rows using GitHub-safe HTML, then revalid
 
 - Centered the README title and both badge rows while preserving the two-row grouping.
 - Markdown and pre-commit validation pass; pull request `#3` is updated.
+
+### User
+
+Please draw 2 diagrams in excalidraw or in excalidraw style and add them into the README.md:
+1. The overall architecture
+2. The assignment flow
+
+### Assistant
+
+I’ll map the approved architecture and assignment lifecycle, then create two centered Excalidraw-style SVGs with editable source-friendly markup.
+
+### Assistant
+
+The source material is reconciled. I’m building one runtime/infrastructure view and one gated assignment lifecycle, both in Mermaid’s hand-drawn look.
+
+### Assistant
+
+The diagram sources are complete. Mermaid is downloading its headless renderer; once finished I’ll inspect both SVGs for spacing and readability before embedding them.
+
+### Assistant
+
+The first render confirms the content but exposes two layout issues: the architecture is too wide and the assignment flow too tall. I’m compacting both into README-friendly aspect ratios before embedding them.
+
+### Assistant
+
+The diagram layouts are now compact; I’m doing the final visual check, then I’ll embed, validate, and update the pull request.
+
+### Assistant
+
+Both exports are readable and consistent with the approved design. I’m adding them as centered README assets while retaining editable hand-drawn Mermaid sources.
+
+### Assistant
+
+The README integration is complete. I’m running repository checks now, then I’ll record the exact transcript/time evidence and push the atomic documentation update.
+
+### Assistant
+
+**Updated**
+
+- Added centered Excalidraw-style architecture and assignment-flow diagrams to `README.md`.
+- Added editable Mermaid sources and rendered SVGs under `docs/diagrams/`.
+- Visual inspection, Mermaid rendering, Markdown lint and pre-commit validation pass.
+- Updated PR `#3`; merge remains approval-gated.
