@@ -3,6 +3,8 @@
 [![Code Review](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml)
 [![Pre-commit](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml)
 [![Secret Scan](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main)](https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml)
+[![Terraform](https://img.shields.io/badge/Terraform-%E2%89%A51.11-844FBA?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform/install)
+[![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Deployed-4285F4?logo=googlecloud&logoColor=white)](https://meridian-poc-api-dewttaibka-ew.a.run.app/health)
 
 Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 

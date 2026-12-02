@@ -13127,3 +13127,18 @@ The three workflow badges map cleanly to existing checks. I’m confirming proje
 - Added `main` status badges for Code Review, Pre-commit and Secret Scan to `README.md`.
 - Markdown, badge targets and repository checks pass; `CLARIFICATIONS.md` remains unchanged.
 - Changes are committed and available in pull request `#3` for merge approval.
+
+### User
+
+Add terraform status badge(version), and gcp
+
+### Assistant
+
+I’ll extend PR `#3` with Terraform-version and GCP deployment badges.
+
+### Assistant
+
+**Updated**
+
+- Added a Terraform `>=1.11` version badge and Google Cloud deployment badge to `README.md`.
+- Updated pull request `#3`; validation passes and the five-hour tracked-work limit is now reached.
