@@ -12580,8 +12580,8 @@ Final checks are green. I’m recording the authentic session and elapsed time b
 
 **Local Implementation Complete**
 
-- Added the Go Cloud Run `/health` service and migration command with live per-request Cloud SQL and Secret Manager checks.
-- Added Terraform/Terragrunt for the custom VPC, private-only Cloud SQL, write-only secrets, Cloud Run service/job and GCS state bootstrap, plus guarded Task deploy/verify/destroy workflows.
+- Added the Go Cloud Run `/health` service and migration command with live per-request Cloud SQL and Secret Manager checks in `app/internal/health/handler.go:35` and `app/cmd/migrate/main.go:31`.
+- Added Terraform/Terragrunt for the custom VPC, private-only Cloud SQL, write-only secrets, Cloud Run service/job and GCS state bootstrap in `infra/modules/foundation/main.tf:1` and `infra/modules/service/main.tf:19`, plus guarded workflows in `tasks/infra.yml:1`.
 - Validation passes: `task check`, Docker build, non-root image inspection, Trivy HIGH/CRITICAL vulnerability scan and repository secret scan. Valid CodeRabbit execution findings were corrected.
 - Commits: `8a08e03` (`feat: implement health service`) and `ee2f934` (`feat: provision GCP demonstration`).
 - No cloud resources were changed, and no push occurred because no Git remote is configured.
