@@ -21,6 +21,7 @@
 *.tfvars.json
 
 # Terraform and Terragrunt runtime files
+**/.terraform/*
 **/.terraform/
 **/.terragrunt-cache/
 *.tfstate
@@ -29,6 +30,26 @@
 backend.tf
 provider.tf
 
+# Local CLI configuration
+.terraformrc
+terraform.rc
+
+**/.terraform.lock.hcl
+.terraform.tfstate.lock.info
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Saved execution plans (contain sensitive state data)
+*tfplan*
+
+# Terragrunt cache and generated files
+**/.terragrunt-cache/*
+*_generated.tf
+
 # Build, test, and operating-system artifacts
 /app/bin/
 coverage.out
@@ -36,3 +57,7 @@ coverage.out
 *.tmp
 *.swp
 .DS_Store
+
+# Crash log files
+crash.log
+crash.*.log
