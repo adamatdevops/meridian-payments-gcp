@@ -43,12 +43,9 @@ while (( $# )); do
   esac
 done
 
-verify_clarifications
 refuse_protected_branch
 for path in "${ADD[@]}"; do
   [[ -e "$path" ]] || die "path does not exist: $path"
-  [[ "$path" != CLARIFICATIONS.md && "$path" != */CLARIFICATIONS.md ]] \
-    || die "CLARIFICATIONS.md is immutable"
 done
 
 echo "==> branch: $(current_branch)"

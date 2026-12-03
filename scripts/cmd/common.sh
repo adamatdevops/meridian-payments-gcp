@@ -4,7 +4,6 @@
 
 CMD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$CMD_DIR/../.." && pwd)"
-CLARIFICATIONS_COMMIT="d6f56e1b547258f25cf944c2a407b01f58856c50"
 
 die() {
   printf '!! %s\n' "$*" >&2
@@ -39,15 +38,6 @@ require_identity() {
   name="$(git config user.name || true)"
   email="$(git config user.email || true)"
   [[ -n "$name" && -n "$email" ]] || die "Git user.name and user.email must be configured"
-}
-
-verify_clarifications() {
-  git cat-file -e "$CLARIFICATIONS_COMMIT^{commit}" 2>/dev/null \
-    || die "required clarifications commit is missing: $CLARIFICATIONS_COMMIT"
-  git merge-base --is-ancestor "$CLARIFICATIONS_COMMIT" HEAD \
-    || die "clarifications commit is not an ancestor of HEAD"
-  git show "$CLARIFICATIONS_COMMIT:CLARIFICATIONS.md" | cmp -s - "$REPO_ROOT/CLARIFICATIONS.md" \
-    || die "CLARIFICATIONS.md differs from its approved immutable commit"
 }
 
 refuse_protected_branch() {

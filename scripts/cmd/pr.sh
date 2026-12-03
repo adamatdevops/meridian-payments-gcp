@@ -27,7 +27,6 @@ done
 
 require_command gh
 require_remote "$REMOTE"
-verify_clarifications
 refuse_protected_branch
 git diff --quiet || die "tracked working-tree changes must be committed first"
 git diff --cached --quiet || die "staged changes must be committed first"

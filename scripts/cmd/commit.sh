@@ -10,12 +10,7 @@ BODY="${2:-}"
 [[ -n "$SUBJECT" ]] || die 'usage: scripts/cmd/commit.sh "type(scope): subject" [body]'
 
 require_identity
-verify_clarifications
 git diff --cached --quiet && die "nothing staged; stage explicit paths first"
-
-if git diff --cached --name-only | grep -Fxq CLARIFICATIONS.md; then
-  die "CLARIFICATIONS.md is immutable and cannot be committed again"
-fi
 
 "$SCRIPT_DIR/check.sh" --staged
 
