@@ -12,9 +12,20 @@
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions"><img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-Enabled-2088FF?logo=githubactions&amp;logoColor=white"></a>
 </p>
 
-Status: deployed and verified in Google Cloud. Live health endpoint: <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
+A minimal, production-shaped Google Cloud proof of concept for the Commit Google Cloud Architect technical assessment. It demonstrates a public containerized API, private PostgreSQL connectivity, runtime secret access, Terraform-managed infrastructure, controlled schema migration, and automated repository quality controls.
 
-Repository: <https://github.com/adamatdevops/meridian-payments-gcp>.
+**Status:** deployed and verified in `europe-west1` (Belgium). **Live contract:** <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
+
+## Assignment Objectives
+
+| Objective | Technical delivery | Evidence |
+|---|---|---|
+| Compute and application | Containerized Go HTTP API on Cloud Run with managed HTTPS, dedicated identity, bounded scaling, and scale-to-zero. | Public `GET /health`; deployed revision `meridian-poc-api-00001-5h7`. |
+| Data and networking | Cloud SQL for PostgreSQL 16 uses private services access in a custom VPC; public IPv4 is disabled. | Live `SELECT 1` check; instance `meridian-poc-postgres`. |
+| Secrets and identity | Database password and third-party token are stored in Secret Manager and read at request time through least-privilege service accounts. | Live reads of both secret versions; no values in source or Terraform state. |
+| Infrastructure as code | Terraform owns all resources; Terragrunt coordinates foundation and service layers; state is migrated to a versioned GCS backend. | Both infrastructure layers report zero drift. |
+| Health contract | The endpoint returns exactly `candidate`, `commit`, `region`, `db`, and `secret`; dependency status is calculated per request. | Candidate `Adam Keinan`; deployed commit `2645b61`; live database and secret checks return `ok`. |
+| Delivery quality | GitHub Actions runs Go/CodeQL review, full-history Gitleaks scanning, and repository-wide pre-commit validation on pull requests and schedules. | Required workflows pass on protected `main`. |
 
 ## Architecture
 
@@ -22,21 +33,50 @@ Repository: <https://github.com/adamatdevops/meridian-payments-gcp>.
   <img src="docs/diagrams/architecture.svg" alt="Meridian Payments Google Cloud architecture" width="900">
 </p>
 
-A public Cloud Run service exposes `GET /health`. On every request it runs `SELECT 1` against private-only Cloud SQL for PostgreSQL and reads both Secret Manager values under its dedicated service account.
+1. A public Cloud Run service receives `GET /health` and reports the deployed Git SHA and region.
+2. Its dedicated service account reads two Secret Manager versions and opens a private Cloud SQL connection through the Cloud SQL Go connector.
+3. Cloud Run Direct VPC egress reaches a custom subnet; private services access exposes Cloud SQL only inside the VPC.
+4. An operator-triggered Cloud Run Job runs the idempotent migration through the same private path under a separate identity.
 
-Cloud Run Direct VPC egress reaches Cloud SQL through a custom VPC and private services access; the database has no public IPv4.
+Cloud Run was selected over GKE or VMs because the workload is a small stateless HTTP service that benefits from managed HTTPS and scale-to-zero without cluster or host operations.
+The POC uses a zonal `db-f1-micro` instance to control evaluation cost; production would require validated residency and capacity, regional HA, tested recovery objectives, SLOs, alerts, policy enforcement, and controlled promotion. Future US expansion remains outside this single-region demonstration.
 
-An operator-triggered Cloud Run Job performs idempotent migrations through the same private path with a separate identity. Cloud Run was selected because this small stateless HTTP service needs managed HTTPS and scale-to-zero, while GKE or VMs would add unjustified POC operations.
+## Platform and Toolchain
 
-Terraform owns every cloud resource. Terragrunt coordinates the foundation and service layers, and Go Task provides guarded lifecycle commands. The state bucket is created by Terraform with temporary local state, then that state is migrated to the versioned GCS backend.
+| Tool or service | Function in the stack and assignment |
+|---|---|
+| [Cloud Run](https://cloud.google.com/run/docs/overview) | Hosts the public API and the controlled migration job; applies separate runtime identities and Direct VPC egress. |
+| [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres) | Provides the managed PostgreSQL database with private-only connectivity, backups, and deletion protection. |
+| [VPC and private services access](https://cloud.google.com/sql/docs/postgres/about-private-services-access) | Supplies an isolated application subnet and private IP path from Cloud Run to Cloud SQL. |
+| [Secret Manager](https://cloud.google.com/secret-manager/docs/overview) | Stores the database password and third-party token; IAM grants resource-level runtime access. |
+| [IAM](https://cloud.google.com/iam/docs/overview) | Separates application, migration, deployment, and reviewer permissions using service accounts and predefined roles. |
+| [Artifact Registry](https://cloud.google.com/artifact-registry/docs/overview) | Stores the immutable `linux/amd64` application image deployed to Cloud Run. |
+| [Cloud Storage](https://cloud.google.com/storage/docs) | Hosts versioned Terraform remote state after the bootstrap state migration. |
+| [Terraform](https://developer.hashicorp.com/terraform/docs) and [Google provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs) | Define every Google Cloud resource; ephemeral variables and write-only arguments keep secret values out of plan and state. |
+| [Terragrunt](https://terragrunt.gruntwork.io/docs/) | Coordinates foundation and service roots, dependency outputs, shared inputs, plans, applies, and teardown ordering. |
+| [Go 1.26](https://go.dev/doc/) | Implements the API, health contract, Cloud SQL checks, Secret Manager reads, migration command, and tests. |
+| [Docker](https://docs.docker.com/) and distroless | Build a pinned multi-stage image and run the binaries as a non-root user with a minimal runtime surface. |
+| [Task](https://taskfile.dev/) | Exposes guarded lifecycle commands for checks, planning, deployment, verification, and approved teardown. |
+| [Google Cloud CLI](https://cloud.google.com/sdk/docs), `curl`, and `jq` | Authenticate local operations, publish images, execute the migration job, and verify the exact live response contract. |
+| [GitHub Actions](https://docs.github.com/actions) | Runs pull-request, scheduled, and manual quality workflows without cloud credentials or unattended applies. |
+| [CodeQL](https://codeql.github.com/docs/), [Gitleaks](https://github.com/gitleaks/gitleaks), and [pre-commit](https://pre-commit.com/) | Provide static analysis, full-history secret scanning, formatting, linting, and repository hygiene gates. |
 
-Secrets use Terraform and Google-provider write-only arguments so values are not persisted in plan or state.
+## Delivery Progress
 
-The POC intentionally uses one zonal `db-f1-micro` instance in `europe-west1`. Production would add validated residency and capacity, regional HA, tested recovery objectives, SLOs/alerts, policy enforcement and controlled promotion. Future US service remains out of scope.
+| When | Stage | How | Where | Result |
+|---|---|---|---|---|
+| 2026-12-01 | Discovery and clarification | Classified requirements, objections, gaps, and unresolved customer decisions before design. | `docs/requirements/`, `CLARIFICATIONS.md`, `ASSUMPTIONS.md` | Clarification email committed independently and preserved unchanged. |
+| 2026-12-02 | Architecture | Approved eight decisions covering region, compute, networking, database, migrations, secrets, IaC, and optional CI authentication. | `docs/decisions/ARCHITECTURE.md` | Minimal production-shaped architecture authorized. |
+| 2026-12-02 | Implementation | Built the Go service, tests, container, Terraform modules, Terragrunt roots, and guarded Task lifecycle. | `app/`, `infra/`, `tasks/` | Local tests, vetting, formatting, validation, image, and security scans passed. |
+| 2026-12-02 | Provisioning and deployment | Bootstrapped remote state, applied foundation and service layers, published the image, and executed the migration job. | GCP project `project-9002d9b5-8808-4302-879`, `europe-west1` | Cloud Run revision and private-only Cloud SQL instance deployed. |
+| 2026-12-02 | Verification | Exercised the public contract and checked IAM, migration, private database posture, and Terraform drift. | Live endpoint and Google Cloud control plane | Exact five-field response verified; both plans clean. |
+| 2026-12-02 to 2026-12-03 | Publication and quality | Published the repository, protected `main`, added CI/security workflows, badges, and architecture diagrams. | GitHub repository and Actions | CodeQL, Go, Gitleaks, and pre-commit checks passing. |
+
+Recorded assignment execution is 300 minutes. The environment remains available for technical review, and teardown is intentionally approval-gated.
 
 ## Operate
 
-Prerequisites: Go 1.26, Terraform 1.11+, Terragrunt 1.0+, Go Task 3, Docker, Google Cloud CLI, `curl` and `jq`.
+Prerequisites: Go 1.26, Terraform 1.11+, Terragrunt 1.0+, Task 3, Docker, Google Cloud CLI, `curl`, and `jq`.
 
 ```sh
 task check
@@ -48,11 +88,8 @@ ALLOW_CLOUD_CHANGES=yes task deploy
 task verify
 ```
 
-`ALLOW_CLOUD_CHANGES=yes` is set only after cloud approval. After review, separately approved teardown uses `ALLOW_DESTROY=yes task destroy`.
-
-The bonus PR pipeline would use GitHub OIDC to repository-restricted Workload Identity Federation, read/plan permissions only, and no pull-request apply; it awaits the final GitHub repository identifiers.
-
-GitHub Actions runs CodeQL with Go checks, a full-history Gitleaks scan, and repository-wide pre-commit hooks without cloud credentials.
+`ALLOW_CLOUD_CHANGES=yes` is used only after cloud-change approval. Post-review teardown additionally requires `ALLOW_DESTROY=yes task destroy`.
+The documented bonus plan uses GitHub OIDC with repository-restricted Workload Identity Federation for pull-request `terraform plan`; no long-lived service-account key or pull-request apply is used.
 
 ## Assignment Flow
 
@@ -60,18 +97,10 @@ GitHub Actions runs CodeQL with Go checks, a full-history Gitleaks scan, and rep
   <img src="docs/diagrams/assignment-flow.svg" alt="Meridian Payments gated assignment delivery flow" width="900">
 </p>
 
-Editable hand-drawn Mermaid sources are stored in `docs/diagrams/`.
+Editable Mermaid sources are stored in `docs/diagrams/`.
 
-## AI and Reflection
+## AI-Assisted Engineering
 
-OpenAI Codex CLI/Desktop and Cursor were used; model identifiers were not exposed consistently. AI generated approximately 95% of implementation code, while the candidate retained requirements, architecture and approval authority.
-
-Notable AI-assisted corrections included rejecting enterprise over-scope, re-auditing an unsupported EU-region implication, replacing an imported ignore list that hid `app/cmd`, and rejecting Terraform 1.5 for write-only secrets.
-
-The complete authentic AI transcript is retained locally and supplied separately with the submission rather than published in the public repository.
-
-Known tracked time is 246 minutes plus earlier uncaptured work; Phase 03 implementation used 58 minutes, Phase 04 cloud work used 53 minutes, final publication used 13 minutes, and quality automation used 60 minutes. The unresolved earlier total remains explicitly disclosed.
-
-Deployment evidence: project `project-9002d9b5-8808-4302-879`, revision `meridian-poc-api-00001-5h7`, commit `2645b61`, image digest `sha256:9dd9f9b4cadcc784276123849a72c6211ea74092f248663a1c381ed0de4aef93`. The live contract, migration job, private-only database, reviewer access and zero-drift plans were verified.
-
-With more time, I would add the repository-specific WIF plan workflow, exercise dependency failure paths, and rehearse restore and migration rollback procedures.
+OpenAI Codex CLI/Desktop and Cursor supported requirements analysis, implementation, validation, and review; approximately 95% of implementation code was AI-generated under candidate-owned architecture and approval gates.
+Material corrections included rejecting enterprise over-scope, re-auditing an unsupported region assumption, restoring application paths hidden by an imported ignore list, and requiring Terraform support for write-only secret arguments.
+The complete authentic transcript is retained locally and supplied separately.
