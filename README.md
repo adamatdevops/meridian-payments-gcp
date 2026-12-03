@@ -66,9 +66,9 @@ Editable hand-drawn Mermaid sources are stored in `docs/diagrams/`.
 
 OpenAI Codex CLI/Desktop and Cursor were used; model identifiers were not exposed consistently. AI generated approximately 95% of implementation code, while the candidate retained requirements, architecture and approval authority.
 
-Notable corrections are preserved in `AI-LOG.md`: enterprise over-scope was rejected at line 11797; an unsupported EU-region implication was challenged and re-audited at line 12281.
+Notable AI-assisted corrections included rejecting enterprise over-scope, re-auditing an unsupported EU-region implication, replacing an imported ignore list that hid `app/cmd`, and rejecting Terraform 1.5 for write-only secrets.
 
-At line 12517, implementation validation replaced an imported ignore list that hid `app/cmd`; the same session also rejected Terraform 1.5 for write-only secrets.
+The complete authentic AI transcript is retained locally and supplied separately with the submission rather than published in the public repository.
 
 Known tracked time is 246 minutes plus earlier uncaptured work; Phase 03 implementation used 58 minutes, Phase 04 cloud work used 53 minutes, final publication used 13 minutes, and quality automation used 60 minutes. The unresolved earlier total remains explicitly disclosed.
 
