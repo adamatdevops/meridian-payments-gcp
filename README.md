@@ -30,7 +30,7 @@ A minimal, production-shaped Google Cloud proof of concept for the Commit Google
 ## Architecture
 
 <p align="center">
-  <img src="docs/diagrams/architecture.svg" alt="Meridian Payments Google Cloud architecture" width="900">
+  <img src="docs/diagrams/architecture.png" alt="Meridian Payments Google Cloud architecture" width="900">
 </p>
 
 1. A public Cloud Run service receives `GET /health` and reports the deployed Git SHA and region.
@@ -94,10 +94,10 @@ The documented bonus plan uses GitHub OIDC with repository-restricted Workload I
 ## Assignment Flow
 
 <p align="center">
-  <img src="docs/diagrams/assignment-flow.svg" alt="Meridian Payments gated assignment delivery flow" width="900">
+  <img src="docs/diagrams/assignment-flow.png" alt="Meridian Payments gated assignment delivery flow" width="900">
 </p>
 
-Editable Mermaid sources are stored in `docs/diagrams/`.
+Editable Excalidraw sources are stored in `docs/diagrams/`.
 
 ## AI-Assisted Engineering
 
