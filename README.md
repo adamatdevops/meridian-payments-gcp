@@ -4,6 +4,7 @@
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml"><img alt="Code Review" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml"><img alt="Pre-commit" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml"><img alt="Secret Scan" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main"></a>
+  <a href="https://coderabbit.ai"><img alt="CodeRabbit Pull Request Reviews" src="https://img.shields.io/coderabbit/prs/github/adamatdevops/meridian-payments-gcp?label=CodeRabbit%20Reviews"></a>
   <br>
   <a href="https://developer.hashicorp.com/terraform/install"><img alt="Terraform" src="https://img.shields.io/badge/Terraform-%E2%89%A51.11-844FBA?logo=terraform&amp;logoColor=white"></a>
   <a href="https://meridian-poc-api-dewttaibka-ew.a.run.app/health"><img alt="Google Cloud" src="https://img.shields.io/badge/Google%20Cloud-Deployed-4285F4?logo=googlecloud&amp;logoColor=white"></a>
