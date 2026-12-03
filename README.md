@@ -12,7 +12,7 @@
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions"><img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-Enabled-2088FF?logo=githubactions&amp;logoColor=white"></a>
 </p>
 
-A minimal, production-shaped Google Cloud proof of concept for the Commit Google Cloud Architect technical assessment. It demonstrates a public containerized API, private PostgreSQL connectivity, runtime secret access, Terraform-managed infrastructure, controlled schema migration, and automated repository quality controls.
+A minimal, production-shaped Google Cloud Flow Architecture. It demonstrates a public containerized API, private PostgreSQL connectivity, runtime secret access, Terraform-managed infrastructure, controlled schema migration, and automated repository quality controls.
 
 **Status:** deployed and verified in `europe-west1` (Belgium). **Live contract:** <https://meridian-poc-api-dewttaibka-ew.a.run.app/health>.
 
@@ -24,7 +24,7 @@ A minimal, production-shaped Google Cloud proof of concept for the Commit Google
 | Data and networking | Cloud SQL for PostgreSQL 16 uses private services access in a custom VPC; public IPv4 is disabled. | Live `SELECT 1` check; instance `meridian-poc-postgres`. |
 | Secrets and identity | Database password and third-party token are stored in Secret Manager and read at request time through least-privilege service accounts. | Live reads of both secret versions; no values in source or Terraform state. |
 | Infrastructure as code | Terraform owns all resources; Terragrunt coordinates foundation and service layers; state is migrated to a versioned GCS backend. | Both infrastructure layers report zero drift. |
-| Health contract | The endpoint returns exactly `candidate`, `commit`, `region`, `db`, and `secret`; dependency status is calculated per request. | Candidate `Adam Keinan`; deployed commit `2645b61`; live database and secret checks return `ok`. |
+| Health contract | The endpoint returns exactly `candidate`, `commit`, `region`, `db`, and `secret`; dependency status is calculated per request. | @adamatdvops deployed commit `2645b61`; live database and secret checks return `ok`. |
 | Delivery quality | GitHub Actions runs Go/CodeQL review, full-history Gitleaks scanning, and repository-wide pre-commit validation on pull requests and schedules. | Required workflows pass on protected `main`. |
 
 ## Architecture
