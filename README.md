@@ -4,6 +4,7 @@
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml"><img alt="Code Review" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/code-review.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml"><img alt="Pre-commit" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/pre-commit.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml"><img alt="Secret Scan" src="https://github.com/adamatdevops/meridian-payments-gcp/actions/workflows/secret-scan.yml/badge.svg?branch=main"></a>
+  <a href="https://coderabbit.ai"><img alt="CodeRabbit Pull Request Reviews" src="https://img.shields.io/coderabbit/prs/github/adamatdevops/meridian-payments-gcp?label=CodeRabbit%20Reviews"></a>
   <br>
   <a href="https://developer.hashicorp.com/terraform/install"><img alt="Terraform" src="https://img.shields.io/badge/Terraform-%E2%89%A51.11-844FBA?logo=terraform&amp;logoColor=white"></a>
   <a href="https://meridian-poc-api-dewttaibka-ew.a.run.app/health"><img alt="Google Cloud" src="https://img.shields.io/badge/Google%20Cloud-Deployed-4285F4?logo=googlecloud&amp;logoColor=white"></a>
@@ -65,7 +66,7 @@ The POC uses a zonal `db-f1-micro` instance to control evaluation cost; producti
 
 | When | Stage | How | Where | Result |
 |---|---|---|---|---|
-| 2026-12-01 | Discovery and clarification | Classified requirements, objections, gaps, and unresolved customer decisions before design. | `docs/requirements/`, `CLARIFICATIONS.md`, `ASSUMPTIONS.md` | Clarification email committed independently and preserved unchanged. |
+| 2026-12-01 | Discovery and clarification | Classified requirements, objections, gaps, and unresolved customer decisions before design. | `docs/requirements/`, `ASSUMPTIONS.md` | Clarification phase completed before design; email supplied separately. |
 | 2026-12-02 | Architecture | Approved eight decisions covering region, compute, networking, database, migrations, secrets, IaC, and optional CI authentication. | `docs/decisions/ARCHITECTURE.md` | Minimal production-shaped architecture authorized. |
 | 2026-12-02 | Implementation | Built the Go service, tests, container, Terraform modules, Terragrunt roots, and guarded Task lifecycle. | `app/`, `infra/`, `tasks/` | Local tests, vetting, formatting, validation, image, and security scans passed. |
 | 2026-12-02 | Provisioning and deployment | Bootstrapped remote state, applied foundation and service layers, published the image, and executed the migration job. | GCP project `project-9002d9b5-8808-4302-879`, `europe-west1` | Cloud Run revision and private-only Cloud SQL instance deployed. |

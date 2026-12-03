@@ -9,8 +9,6 @@ MODE="${1:---all}"
 [[ "$MODE" == "--all" || "$MODE" == "--staged" ]] \
   || die "usage: scripts/cmd/check.sh [--all|--staged]"
 
-verify_clarifications
-
 echo "==> Git whitespace checks"
 git diff --check
 git diff --cached --check

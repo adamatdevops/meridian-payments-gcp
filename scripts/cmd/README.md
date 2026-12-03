@@ -5,7 +5,7 @@ directory inside the Git worktree.
 
 ## Safety contract
 
-- `CLARIFICATIONS.md` is verified against its approved immutable root commit.
+- Validation does not depend on local-only submission artifacts.
 - Commit helpers only use already staged files or paths named with `--add`.
 - Delivery helpers refuse `main`, `master`, and the configured base branch.
 - Pushes are never forced, pull requests are never merged, and branches are
@@ -17,7 +17,7 @@ directory inside the Git worktree.
 | Command | Purpose |
 | --- | --- |
 | `project_status.sh` | Show Git state and verify assignment governance artifacts. |
-| `check.sh [--all\|--staged]` | Run immutable-file, whitespace, Bash, ShellCheck, and pre-commit checks. |
+| `check.sh [--all\|--staged]` | Run whitespace, Bash, ShellCheck, and pre-commit checks. |
 | `precommit.sh [--all\|--staged]` | Compatibility wrapper for `check.sh`. |
 | `commit.sh "subject" [body]` | Validate and commit files that are already staged. |
 | `push.sh [remote]` | Safely push the current feature branch without force. |

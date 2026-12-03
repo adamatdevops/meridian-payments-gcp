@@ -8,7 +8,6 @@ source "$SCRIPT_DIR/common.sh"
 REMOTE="${1:-origin}"
 BRANCH="$(current_branch)"
 
-verify_clarifications
 refuse_protected_branch
 require_remote "$REMOTE"
 
