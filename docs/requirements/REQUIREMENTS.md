@@ -10,7 +10,7 @@ Sources refer to `.workspace/references/assignment.pdf` v3. "Brief" means the qu
 |---|---|---|---|---|---|
 | CON-01 | Must | Assessment constraint | Stop at 300 actual work minutes and disclose unfinished work. | Accurate time record and README disclosure. | pp. 1, 5 |
 | CON-02 | Must | Assessment constraint | Submit within five calendar days. | Submission occurs within the stated deadline. | p. 1 |
-| AI-01 | Must | Assessment deliverable | Use AI and preserve every complete, authentic conversation; redact only credentials or keys. | Session-separated local `AI-LOG.md` contains the full exchanges and is supplied separately. | p. 4 |
+| AI-01 | Must | Assessment deliverable | Use AI and preserve every complete, authentic conversation; redact only credentials or keys. | A session-separated local archive contains the full exchanges and is supplied separately. | p. 4 |
 | CLR-01 | Must | Assessment deliverable | Write one concise email to Meridian's platform lead with material questions and objections before design. | Candidate-approved `CLARIFICATIONS.md` is a single email. | pp. 2-3 |
 | CLR-02 | Must | Assessment constraint | Commit `CLARIFICATIONS.md` alone before code and never modify it afterwards. | Git history proves a standalone first content commit and unchanged blob. | pp. 3, 5 |
 | ASM-01 | Must | Assessment deliverable | Resolve every clarification and every later assumption with reasoning. | `ASSUMPTIONS.md` traces each clarification and additional assumption. | pp. 3, 5 |
