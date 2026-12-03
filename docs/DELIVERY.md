@@ -42,7 +42,7 @@ The material choices are consolidated in `docs/decisions/ARCHITECTURE.md`. The c
 - Public `GET /health` with exactly the five required fields and live per-request database and secret checks.
 - Focused tests and evidence for the health contract, private database posture and deployed revision metadata.
 - README under one page covering architecture, operation, AI use and corrections, actual time and reflection.
-- Final `ASSUMPTIONS.md`, complete authentic `AI-LOG.md`, repository access, live URL and project Viewer access.
+- Final `ASSUMPTIONS.md`, separately supplied authentic AI transcript, repository access, live URL and project Viewer access.
 - Candidate-authorized teardown after the review.
 
 ## Gate Order

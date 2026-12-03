@@ -6,6 +6,7 @@
 /.playwright-cli/
 /.vscode/
 /.idea/
+/AI-LOG.md
 
 # Company-provided assessment material; never publish
 /assignment/

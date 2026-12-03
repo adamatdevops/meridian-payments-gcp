@@ -12,8 +12,8 @@ MODE="${1:---all}"
 verify_clarifications
 
 echo "==> Git whitespace checks"
-git diff --check -- . ':(exclude)AI-LOG.md'
-git diff --cached --check -- . ':(exclude)AI-LOG.md'
+git diff --check
+git diff --cached --check
 
 echo "==> Bash syntax"
 while IFS= read -r script; do

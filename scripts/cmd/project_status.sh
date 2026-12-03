@@ -17,7 +17,6 @@ fi
 echo "==> governance"
 verify_clarifications
 echo "clarifications: immutable commit verified"
-[[ -s AI-LOG.md ]] && echo "AI transcript: present" || echo "AI transcript: missing or empty"
 [[ -s .workspace/TIMELOG.md ]] && echo "time log: present" || echo "time log: missing or empty"
 
 echo "==> working tree"

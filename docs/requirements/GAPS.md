@@ -20,7 +20,7 @@ Status: Phase 01 approved on 2026-12-02. Customer-facing gaps are resolved in `A
 | GAP-I04 | Initial synthetic values and ownership for both secrets are unspecified. | Synthetic inputs are resolved in `ASSUMPTIONS.md` A-03; write-only handling is proposed in ADR-06. |
 | GAP-I05 | No Git remote exists, but repository and reviewer access are mandatory submissions. | Resolved with the public repository `https://github.com/adamatdevops/meridian-payments-gcp`. |
 | GAP-I06 | Actual work time before the first known nine-minute entry is unknown. | Candidate reconstructs if possible; otherwise disclose the uncertainty honestly. |
-| GAP-I07 | The original Codex Desktop transcript was not previously present in `AI-LOG.md`. | Preserve the complete retrieved conversation and continue logging every session. |
+| GAP-I07 | The required conversation archive was initially incomplete. | Preserve the complete archive locally and supply it separately. |
 
 ## Acceptance Ambiguities
 

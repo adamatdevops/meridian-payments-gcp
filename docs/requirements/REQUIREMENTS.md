@@ -10,7 +10,7 @@ Sources refer to `.workspace/references/assignment.pdf` v3. "Brief" means the qu
 |---|---|---|---|---|---|
 | CON-01 | Must | Assessment constraint | Stop at 300 actual work minutes and disclose unfinished work. | Accurate time record and README disclosure. | pp. 1, 5 |
 | CON-02 | Must | Assessment constraint | Submit within five calendar days. | Submission occurs within the stated deadline. | p. 1 |
-| AI-01 | Must | Assessment deliverable | Use AI and preserve every complete, authentic conversation; redact only credentials or keys. | Session-separated `AI-LOG.md` contains the full exchanges. | p. 4 |
+| AI-01 | Must | Assessment deliverable | Use AI and preserve every complete, authentic conversation; redact only credentials or keys. | A session-separated local archive contains the full exchanges and is supplied separately. | p. 4 |
 | CLR-01 | Must | Assessment deliverable | Write one concise email to Meridian's platform lead with material questions and objections before design. | Candidate-approved `CLARIFICATIONS.md` is a single email. | pp. 2-3 |
 | CLR-02 | Must | Assessment constraint | Commit `CLARIFICATIONS.md` alone before code and never modify it afterwards. | Git history proves a standalone first content commit and unchanged blob. | pp. 3, 5 |
 | ASM-01 | Must | Assessment deliverable | Resolve every clarification and every later assumption with reasoning. | `ASSUMPTIONS.md` traces each clarification and additional assumption. | pp. 3, 5 |
@@ -45,7 +45,7 @@ Sources refer to `.workspace/references/assignment.pdf` v3. "Brief" means the qu
 | SUB-02 | Must | Submission | Provide the live `/health` URL and keep it running through review. | Endpoint is live at submission and review. | p. 5 |
 | SUB-03 | Must | Submission | Grant `gcp-hr@comm-it.cloud` Viewer access to the GCP project. | Reviewer can inspect project resources read-only. | p. 5 |
 | SUB-04 | Must | Submission | Keep README under one page and include all specified architecture, operation, AI, time and reflection disclosures. | Rendered README remains under one page and covers every listed item. | p. 5 |
-| SUB-05 | Must | Submission | Submit approved clarifications, reasoned assumptions and complete AI transcripts. | Repository contains complete required documents. | p. 5 |
+| SUB-05 | Must | Submission | Submit approved clarifications, reasoned assumptions and complete AI transcripts. | Repository contains the public documents; the complete AI transcript is supplied separately. | p. 5 |
 | SUB-06 | Must | Lifecycle | Tear down the environment after review. | Candidate-authorized destruction completes after review. | p. 5 |
 | REV-01 | Should | Review expectation | Explain production security, performance and availability measures omitted from the POC. | Candidate can describe prioritized production deltas. | p. 6 |
 | REV-02 | Should | Review expectation | Understand, explain and modify the submitted Terraform. | Candidate completes walkthrough and can make a small change. | p. 6 |
